@@ -4,7 +4,7 @@
     * [Get realtime ticks](#get-realtime-ticks)
     * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
     * [Get market trades](#get-market-trades)
-    * [Login](#login)
+    * [Authentication](#authentication)
     * [Submit orders](#submit-orders)
     * [Get open orders](#get-open-orders)
     * [Cancel an order](#cancel-an-order)
@@ -175,7 +175,7 @@ And updates will come after that (Some updates may come before the snapshot. You
   "trans_id": 169478
 }
 ```
-### Login
+### Authentication
 #### Request
 ```json
 {  
