@@ -226,14 +226,14 @@ The `session_id` field can be used to login again if your connection dropped and
    "nonce": 956475204,
    "inst_id":1,
    "price":"750.581",
-   "qty":0.01,
+   "qty":"0.01",
    "client_ord_id":50001345,
    "side":"SELL"
 }
 ```
 * `inst_id` is the id of the instrument returned by the `inst_list` API. 
 * `price` is the price for a limit order. Market orders do not need this field. 
-* `qty` the quantity you want to buy or sell. 
+* `qty` is the quantity you want to buy or sell. 
 * `client_ord_id` is an arbitrary unsigned 32 bit integer that is used by the client to identify the order
 * side BUY/SELL
 
