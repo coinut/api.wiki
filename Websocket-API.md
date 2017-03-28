@@ -3,7 +3,7 @@
     * [Establish a connection](#establish-a-connection)
     * [Heartbeats](#heartbeats)
 * [Spot Trading](#spot-trading)
-    * [Fetch spot trading instruments](#fetch-spot-trading-instruments)
+    * [Get spot trading instruments](#fetch-spot-trading-instruments)
     * [Get realtime ticks](#get-realtime-ticks)
     * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
     * [Get market trades](#get-market-trades)
@@ -47,7 +47,7 @@ Heartbeats can be used to maintain a connection or check the status of a connect
 ```
 ## Spot Trading
 
-### Fetch spot trading instruments
+### Get spot trading instruments
 #### Request
 ```json
 {"request": "inst_list", "sec_type": "SPOT", "nonce": 391166762}
