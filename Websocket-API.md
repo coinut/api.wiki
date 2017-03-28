@@ -8,7 +8,9 @@
     * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
     * [Get market trades](#get-market-trades)
     * [Authentication](#authentication)
+    * [Get account balance](#get-account-balance)
     * [Submit orders](#submit-orders)
+    * [Submit orders in batch mode](#submit-orders-in-batch-mode)
     * [Get open orders](#get-open-orders)
     * [Cancel an order](#cancel-an-order)
     * [Get your history trades](#get-your-history-trades)
@@ -251,6 +253,36 @@ The `session_id` field can be used to login again if your connection dropped and
    "nonce":829055385
 }
 ```
+
+### Get Account Balance
+#### Request
+```json
+{
+  "nonce": 3062542,
+  "request": "user_balance"
+}
+```
+#### Reply
+```json
+{
+  "nonce": 3062542,
+  "status": [
+    "OK"
+  ],
+  "BTC": "192.46630415",
+  "LTC": "6000.00000000",
+  "ETC": "800.00000000",
+  "ETH": "496.99938000",
+  "floating_pl": "0.00000000",
+  "initial_margin": "0.00000000",
+  "realized_pl": "0.00000000",
+  "maintenance_margin": "0.00000000",
+  "equity": "192.46630415",
+  "reply": "user_balance",
+  "trans_id": 15159032
+}
+```
+* If you only trade spots, `floating_pl`, `initial_margin`, `realized_pl`, `maintenance_margin`, and `equity` can be ignored. 
 
 ### Submit orders
 #### Request
