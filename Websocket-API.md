@@ -6,6 +6,9 @@
     * [Get market trades](#get-market-trades)
     * [Login](#login)
     * [Submit orders](#submit-orders)
+    * [Get open orders](#get-open-orders)
+    * [Cancel an order](#cancel-an-order)
+    * [Get your history trades](#get-your-history-trades)
 * [Spot Trading](#spot-trading)
 * [Derivative Trading](#derivative-trading)
 
@@ -172,7 +175,7 @@ And updates will come after that (Some updates may come before the snapshot. You
   "trans_id": 169478
 }
 ```
-### Login with username and password
+### Login
 #### Request
 ```json
 {  
@@ -400,7 +403,7 @@ If successful, the result is similar to following
 ```json
 {"request":"trade_history","inst_id":1,"start":1,"limit":2,"nonce":326181726}
 ```
-* start and limit are for pagination and are optional. The default value for `start` is `1`, and `limit` `100`. 
+* start and limit are for pagination and are optional. The default value for `start` is `0`, and `limit` `100`. 
 #### Reply
 ```json
 {
