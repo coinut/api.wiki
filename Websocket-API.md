@@ -1,6 +1,10 @@
+## Connection
+* Websocket endpoint: ws://128.199.220.240:10000/ 
+* Protocol: ws_server
+
 ## Spot Trading
 
-### Fetch instrument list
+### Fetch spot trading instruments
 #### Request
 ```json
 {"request": "inst_list", "sec_type": "SPOT", "nonce": 391166762}
@@ -32,96 +36,45 @@
   ]
 }
 ```
+* `inst_id` will stay the same in one websocket session but may change occasionally. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies. 
 
-### Submit orders
+### Get realtime ticks
 #### Request
 ```json
-{  
-   "request":"new_order",
-   "nonce": 956475204,
-   "inst_id":1,
-   "price":"750.581",
-   "qty":0.01,
-   "client_ord_id":50001345,
-   "side":"SELL"
-}
+{"request":"inst_tick","inst_id":1, "subscribe": true, "nonce":615146544}
 ```
-* inst_id is the id of the instrument returned by the inst_list API. 
-* client_ord_id is an arbitrary uint32_t integer that is used by the client to identify the order
-* price is the price for a limit order. Market orders need no "price" field. 
-* side BUY/SELL
-
-#### Response
+* `subscribe` is only needed when you need updates when new ticks are generated; otherwise, don't set it. 
+* once you start to subscribe the ticks for one instrument, use this request with `subscribe` set as `false` to unsubscribe. 
+#### Reply
 ```json
-```
-Check open orders
-
-To check user's open orders for one instrument:
-
-{"request": "user_open_orders", "nonce": 1234, "inst_id": 1}
 {
-    "nonce": 237368387,
-    "reply": "user_open_orders",
-    "status": [
-        "OK"
-    ],
-    "orders": [
-        {
-            "order_id": 35,
-            "open_qty": "0.01000000",
-            "price": "750.58200000",
-            "inst_id": 1,
-            "filled_cost": "0.00000000",
-            "client_ord_id": 4,
-            "timestamp": 1481138766081720,
-            "qty": "0.01000000",
-            "side": "BUY"
-        },
-        {
-            "order_id": 30,
-            "open_qty": "0.01000000",
-            "price": "750.58100000",
-            "inst_id": 1,
-            "filled_cost": "0.00000000",
-            "client_ord_id": 4,
-            "timestamp": 1481137697919617,
-            "qty": "0.01000000",
-            "side": "BUY"
-        },
-        {
-            "order_id": 31,
-            "open_qty": "0.01000000",
-            "price": "750.58100000",
-            "inst_id": 1,
-            "filled_cost": "0.00000000",
-            "client_ord_id": 4,
-            "timestamp": 1481137721172185,
-            "qty": "0.01000000",
-            "side": "BUY"
-        },
-    ]
+  "highest_buy": "750.58100000",
+  "inst_id": 1,
+  "last": "752.00000000",
+  "lowest_sell": "752.00000000",
+  "open_interest": "0.00000000",
+  "reply": "inst_tick",
+  "timestamp": 1481355058109705,
+  "trans_id": 170064,
+  "volume": "0.07650000",
+  "volume24": "56.07650000"
 }
-Cancel an order
+```
+* For spot instruments, `open_interest` is always 0 and should be ignored.
+* `volume` is the total volume since the launch of the exchange
+* `volume24` gives the trading volume of the last 24 hours
 
-To cancel an order, use the following request
-
-{"request":"cancel_order","inst_id":1,"order_id":39,"nonce":547201672}
-If successful, the result is similar to following
-
-  {
-    "nonce": 547201672,
-    "reply": "cancel_order",
-    "status": [
-      "OK"
-    ]
-  }
-Show orderbooks in realtime
-
-We also need to show the bid and ask orderbooks on the website in real time. It can be done in the following way: First, submit the following request:
-
+### Get orderbooks in realtime
+#### Request
+```json
 {"request":"inst_order_book","inst_id":1, "subscribe": true, "nonce":704114816}
+```
+* `inst_id` is required
+* `subscribe` is optional. It's needed only if you need incremental updates. 
+* To unsubscribe, use this request with `subscribe` set as `false`. 
+#### Response
 The server will immediately return a snapshot of the current orderbook as the following:
-
+```json
 { 
   "buy":
    [ { "count": 7, "price": "750.00000000", "qty": "0.07000000" },
@@ -136,8 +89,10 @@ The server will immediately return a snapshot of the current orderbook as the fo
   "reply": "inst_order_book",
   "status": [ "OK" ] 
 }
-After that, whenever the orderbook changes, the server will push incremental updates:
+```
+After that, whenever the orderbook changes, the server will push incremental updates (if `subscribe` is set as `true` in the request):
 
+```json
 { "count": 7,
   "inst_id": 1,
   "price": "750.58100000",
@@ -146,15 +101,18 @@ After that, whenever the orderbook changes, the server will push incremental upd
   "side": "BUY",
   "trans_id": 169384 
 }
-To use the increment, first find an entry in the original orderbook with the same price, and then replace that entry with this new update if qty is not 0. If qty is 0, the original entry needs to be deleted. If no such entry is found, insert this update into the original orderbook.
+```
+To use the incremental update, first find an entry in the original orderbook with the same `price` field, and then replace that entry with this new update if `qty` is not 0. If `qty` is 0, the original entry needs to be deleted. If no such entry is found, insert this update into the original orderbook. 
 
-Get trades update
-
-Trades should be updated in realtime on the trading page. To achieve that, submit the following request.
-
-{"request":"inst_trade","inst_id":1,"nonce":450319518}
+### Get market trades
+#### Request
+```json
+{"request":"inst_trade", "subscribe": true, "inst_id":1,"nonce":450319518}
+```
+* `subscirbe` is only needed if you need incremental updates. 
+#### Response
 A snapshot will be returned immediately from the server.
-
+```json
 {
   "nonce": 450319518,
   "reply": "inst_trade",
@@ -191,8 +149,9 @@ A snapshot will be returned immediately from the server.
       "trans_id": 169502
     }]   
 }
-And updates will come after that (Some updates may come before the snapshot. Sort them according to trans_id):
-
+```
+And updates will come after that (Some updates may come before the snapshot. You may check the `trans_id` field for the chronological order of them): 
+```json
 {
   "inst_id": 1,
   "price": "750.58300000",
@@ -201,220 +160,287 @@ And updates will come after that (Some updates may come before the snapshot. Sor
   "timestamp": 0,
   "trans_id": 169478
 }
-Get user history trades
+```
+### Login with username and password
+#### Request
+```json
+{  
+   "request":"login",
+   "username":"test",
+   "password":"Abcdefg12345",
+   "nonce":829055385
+}
+```
+If you enabled two-factor authentication for your account, you will need to proivde an OTP field as well like the following:
+```json
+{  
+   "request":"login",
+   "username":"test",
+   "password":"Abcdefg12345",
+   "otp": "545848",
+   "nonce":829055385
+}
+```
 
-Use the following query, where start and limit are for pagination.
+#### Reply
+```json
+{  
+   "api_key":"b46e658f-d4c4-433c-b032-093423b1aaa4",
+   "country":"NA",
+   "email":"tester@test.com",
+   "failed_times":0,
+   "lang":"en_US",
+   "nonce":829055385,
+   "otp_enabled":false,
+   "products_enabled":[  
+      "SPOT",
+      "FUTURE",
+      "BINARY_OPTION",
+      "OPTION"
+   ],
+   "reply":"login",
+   "session_id":"f8833081-af69-4266-904d-eea088cdcc52",
+   "status":[  
+      "OK"
+   ],
+   "timezone":"Asia/Singapore",
+   "unverified_email":"",
+   "username":"test"
+}
+```
+The `session_id` field can be used to login again if your connection dropped and needs to reconnect. This avoids uesr interaction if your two-factor authenticaiton is enabled. To achieve that, just use the following request. Please notice that `session_id` only last one hour after you disconnnect.
+```json
+{  
+   "request":"login",
+   "username":"test",
+   "session_id":"f8833081-af69-4266-904d-eea088cdcc52",
+   "nonce":829055385
+}
+```
 
+### Submit orders
+#### Request
+```json
+{  
+   "request":"new_order",
+   "nonce": 956475204,
+   "inst_id":1,
+   "price":"750.581",
+   "qty":0.01,
+   "client_ord_id":50001345,
+   "side":"SELL"
+}
+```
+* `inst_id` is the id of the instrument returned by the `inst_list` API. 
+* `price` is the price for a limit order. Market orders do not need this field. 
+* `qty` the quantity you want to buy or sell. 
+* `client_ord_id` is an arbitrary unsigned 32 bit integer that is used by the client to identify the order
+* side BUY/SELL
+
+#### Response
+There are three kinds of responses: accepted, filled, and rejected. 
+##### (i) Accepted
+If an order cannot be fully filled immediately but may be able to be filled later, the order will be inserted into the exchange's orderbook, and a reply with `order_accepted` will be returned to the user. This only appplies to a limit order. A market order will never receive an `order_accepted` reply. 
+```json
+   {  
+      "nonce":956475204,
+      "status":[  
+         "OK"
+      ],
+      "order_id":1,
+      "open_qty": "0.01",
+      "inst_id":1,
+      "qty":"0.01",
+      "client_ord_id": 50001345,
+      "order_price":"750.581",
+      "reply":"order_accepted",
+      "side":"SELL",
+      "trans_id":127303
+   }
+```
+##### (ii) Filled
+If an order is partially or fully filled, `order_filled` replies will be returned. The format is like the following:
+```json
+  {
+    "commission": {
+      "amount": "0.00799000",
+      "currency": "USD"
+    },
+    "fill_price": "799.00000000",
+    "fill_qty": "0.01000000",
+    "nonce": 9753459,
+    "order": {
+      "client_ord_id": 12345,
+      "inst_id": 2,
+      "open_qty": "0.00000000",
+      "order_id": 721923,
+      "price": "748.00000000",
+      "qty": "0.01000000",
+      "side": "SELL",
+      "timestamp": 1482903034617491
+    },
+    "reply": "order_filled",
+    "status": [
+      "OK"
+    ],
+    "timestamp": 1482903034617491,
+    "trans_id": 20859252
+  }
+```
+One order may be filled at different price levels. And each fill will generate a single `order_fill` reply. Unfilled market orders will be rejected immediately. Unfilled limit orders will remain in the orderbook.
+
+##### (iii) Rejected
+An order may be rejected because of various reasons. For example, an order that requires too much balance to open will be rejected with a `NOT_ENOUGH_BALANCE` error; an unfilled market order will be rejected with a `NOT_ENOUGH_LIQUIDITY` error; an order with invalid price will be rejected with an `INVALID_PRICE` error. The following gives a complete list of possible errors:
+```
+UNKNOWN_ERROR
+INVALID_INSTRUMENT
+INST_EXPIRED
+INVALID_PRICE
+INVALID_QUANTITY
+NOT_ENOUGH_BALANCE
+NOT_ENOUGH_LIQUIDTY
+INVALID_CLIENT_ORD_ID
+```
+The format of `order_reject` replies is as the following.
+```json
+{
+    "nonce": 275825966,
+    "status": [
+        "OK"
+    ],
+    "order_id": 7171,
+    "open_qty": "100000.00000000",
+    "price": "750.60000000",
+    "inst_id": 2,
+    "reasons": [
+        "NOT_ENOUGH_BALANCE"
+    ],
+    "client_ord_id": 4,
+    "timestamp": 1482080535098689,
+    "reply": "order_rejected",
+    "qty": "100000.00000000",
+    "side": "BUY",
+    "trans_id": 3282993
+}
+```
+
+### Get open orders
+
+#### Request
+```json
+{"request": "user_open_orders", "nonce": 1234, "inst_id": 1}
+```
+* `inst_id` specifies the instrument of the open orders that you want to get.
+#### Response
+```json
+{
+    "nonce": 237368387,
+    "reply": "user_open_orders",
+    "status": [
+        "OK"
+    ],
+    "orders": [
+        {
+            "order_id": 35,
+            "open_qty": "0.01000000",
+            "price": "750.58200000",
+            "inst_id": 1,
+            "client_ord_id": 4,
+            "timestamp": 1481138766081720,
+            "qty": "0.01000000",
+            "side": "BUY"
+        },
+        {
+            "order_id": 30,
+            "open_qty": "0.01000000",
+            "price": "750.58100000",
+            "inst_id": 1,
+            "client_ord_id": 5,
+            "timestamp": 1481137697919617,
+            "qty": "0.01000000",
+            "side": "BUY"
+        }
+    ]
+}
+```
+Accepted orders will also become part of the user's open orders. Therefore, to incrementally update the user's open orders list, first use this `user_open_orders` request, and then listen to `order_accepted`  messages. There is no need to subscribe or unsubscribe `order_accepted` messages. They are always delievered to all websocket connections belonging to the user.
+
+### Cancel an order
+#### Request
+```json
+{"request":"cancel_order","inst_id":1,"order_id":39,"nonce":547201672}
+```
+* `inst_id` and `order_id` are all required. 
+
+#### Response
+If successful, the result is similar to following
+```json
+  {
+    "nonce": 547201672,
+    "reply": "cancel_order",
+    "status": [
+      "OK"
+    ]
+  }
+```
+
+### Get your history trades
+#### Request
+```json
 {"request":"trade_history","inst_id":1,"start":1,"limit":2,"nonce":326181726}
-The following is an reply example.
-
-{"request":"trade_history","inst_id":1,"start":1,"limit":2,"nonce":326181726}
+```
+* start and limit are for pagination and are optional. The default value for `start` is `1`, and `limit` `100`. 
+#### Reply
+```json
 {
   "nonce": 326181726,
   "reply": "trade_history",
   "status": [
     "OK"
   ],
-  "total_number": 7,
+  "total_number": 261,
   "trades": [
     {
+      "commission": {
+        "amount": "0.00000100",
+        "currency": "BTC"
+      },
       "order": {
-        "client_ord_id": 4,
-        "filled_cost": "0.00000000",
+        "client_ord_id": 297125564,
         "inst_id": 1,
         "open_qty": "0.00000000",
-        "order_id": 48,
-        "price": "750.58100000",
-        "qty": "0.01000000",
-        "side": "BUY",
-        "timestamp": 1481193563288963
+        "order_id": 721327,
+        "price": "1.00000000",
+        "qty": "0.00100000",
+        "side": "SELL",
+        "timestamp": 1482490337560987
       },
-      "price": "750.00000000",
-      "qty": "0.01000000",
-      "timestamp": 1481193563288963,
-      "trans_id": 169514
+      "fill_price": "1.00000000",
+      "fill_qty": "0.00100000",
+      "timestamp": 1482490337560987,
+      "trans_id": 10020695
     },
     {
+      "commission": {
+        "amount": "0.00000100",
+        "currency": "BTC"
+      },
       "order": {
-        "client_ord_id": 4,
-        "filled_cost": "0.00000000",
+        "client_ord_id": 297118937,
         "inst_id": 1,
         "open_qty": "0.00000000",
-        "order_id": 47,
-        "price": "750.58100000",
-        "qty": "0.01000000",
-        "side": "BUY",
-        "timestamp": 1481193345279104
+        "order_id": 721326,
+        "price": "1.00000000",
+        "qty": "0.00100000",
+        "side": "SELL",
+        "timestamp": 1482490330557949
       },
-      "price": "750.00000000",
-      "qty": "0.01000000",
-      "timestamp": 1481193345279104,
-      "trans_id": 169510
+      "fill_price": "1.00000000",
+      "fill_qty": "0.00100000",
+      "timestamp": 1482490330557949,
+      "trans_id": 10020514
     }
   ]
 }
-Get realtime ticks
-
-Request:
-
-{"request":"inst_tick","inst_id":1, "subscribe": true, "nonce":615146544}
-Reply:
-
-{
-  "highest_buy": "750.58100000",
-  "inst_id": 1,
-  "last": "752.00000000",
-  "lowest_sell": "752.00000000",
-  "open_interest": "0.00000000",
-  "reply": "inst_tick",
-  "timestamp": 1481355058109705,
-  "trans_id": 170064,
-  "volume": "0.07650000"
-}
-
-Derivative Trading
-
-Derivative trading uses almost the same APIs as spot trading. However, there are a few more APIs specific to derivative trading.
-
-Retrieve users' open positions:
-
-{"request": "user_open_positions", "inst_id": 65971}
-where "inst_id" can be replaced by instrument properties to form a more general query. Those properties can be: sec_type, asset, expiry_time, strike, contract_size, and option_type.
-
-For example, to query the user's option positions instead of future/binary option positions, the following request can be used.
-
-{"request": "user_open_positions", "sec_type": "OPTOIN"}
-The reply is like the following:
-
-{
-    "nonce": 590172445,
-    "positions": [
-        {
-            "position_id": 1,
-            "cost": "0.01000000",
-            "qty": "1.00000000",
-            "open_timestamp": 1481527299023844,
-            "inst_id": 65971
-        }
-    ],
-    "status": [
-        "OK"
-    ],
-    "trans_id": 495852,
-    "reply": "user_open_positions"
-}
-Get the underlying index ticks
-
-The Bitcoin price used for settling the derivatives is indicated by XBTCUSD. It's an aggregation of all major Bitcoin exchanges's prices. We use such an index insead of the spot price in our exchange mainly because such an index incorporates the liquidity of all other major exchanges and thus is much harder to manipulate than our spot price.
-
-The following API subscribe to realtime updates of XBTCUSD. To obtain the tick once instead of subscribing, remove the "subscribe" field.
-
-{"request":"index_tick","asset":"XBTCUSD", "subscrube": true, "nonce":943640764}
-Ticks like the following will be streamed through websocket to the clients.
-
-{ "asset": "XBTCUSD",
-  "price": "779.20722200",
-  "reply": "index_tick",
-  "timestamp": 1481768258595336 }
-To unsubscribe from the updates, use the following:
-
-{"request":"index_tick","asset":"XBTCUSD", "subscribe": false, "nonce":943640764}
-Get Option Chain
-
-An option chain is simply a listing of all the put and call option strike prices along with their premiums for a given maturity period. The majority of online brokers and stock trading platforms display option quotes in the form of an option chain. The table on the current home page is an option chain.
-
-To get an option chain, the following request can be used:
-
-{"request":"option_chain","sec_type":"BINARY_OPTION","asset":"XBTCUSD","expiry_time":1481889600000000, "subscribe": true, "nonce":779772099}
-First, a snapshot will be sent to the client:
-
-{
-  "status": [
-    "OK"
-  ]
-  "expiry_time": 1481889600000000,
-  "nonce": 779772099,
-  "reply": "option_chain",
-  "sec_type": "BINARY_OPTION",
-  "asset": "XBTCUSD",
-  "entries": [
-    {
-      "CALL": {
-        "highest_buy": "0.00000000",
-        "inst_id": 472619,
-        "last": "0.00000000",
-        "lowest_sell": "0.00000000",
-        "open_interest": "0.00000000",
-        "volume": "0.00000000"
-      },
-      "PUT": {
-        "highest_buy": "0.00000000",
-        "inst_id": 472620,
-        "last": "0.00000000",
-        "lowest_sell": "0.00000000",
-        "open_interest": "0.00000000",
-        "volume": "0.00000000"
-      },
-      "strike": "700.00000000"
-    },
-    {
-      "CALL": {
-        "highest_buy": "0.00000000",
-        "inst_id": 472621,
-        "last": "0.00000000",
-        "lowest_sell": "0.00000000",
-        "open_interest": "0.00000000",
-        "volume": "0.00000000"
-      },
-      "PUT": {
-        "highest_buy": "0.00000000",
-        "inst_id": 472622,
-        "last": "0.00000000",
-        "lowest_sell": "0.00000000",
-        "open_interest": "0.00000000",
-        "volume": "0.00000000"
-      },
-      "strike": "701.00000000"
-    },
-    {
-      "CALL": {
-        "highest_buy": "0.00000000",
-        "inst_id": 472623,
-        "last": "0.00000000",
-        "lowest_sell": "0.00000000",
-        "open_interest": "0.00000000",
-        "volume": "0.00000000"
-      },
-      "PUT": {
-        "highest_buy": "0.00000000",
-        "inst_id": 472624,
-        "last": "0.00000000",
-        "lowest_sell": "0.00000000",
-        "open_interest": "0.00000000",
-        "volume": "0.00000000"
-      },
-      "strike": "702.00000000"
-    }
-  ]
-}
-where every entry in the option chain describes both a call and a put of the same strike price.
-
-After that, incremental updates will be sent as the following:
-
-{
-  "asset": "XBTCUSD",
-  "expiry_time": 1481889600000000,
-  "highest_buy": "0.00000000",
-  "inst_id": 472790,
-  "last": "1.00000000",
-  "lowest_sell": "1.00000000",
-  "open_interest": "6.00000000",
-  "reply": "option_chain_update",
-  "sec_type": "BINARY_OPTION",
-  "timestamp": 1481888526933966,
-  "trans_id": 2766859,
-  "volume": "6.00000000"
-}
-To unsubscribe from the option chain incremental updates, use the following:
-
-{"request":"option_chain","sec_type":"BINARY_OPTION","asset":"XBTCUSD","expiry_time":1481889600000000, "subscribe": false, "nonce":7797712356}
+```
+`order_filled` messages should be incorporated as incremental updates of history trades. 
