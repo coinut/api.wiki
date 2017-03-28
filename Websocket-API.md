@@ -222,7 +222,7 @@ If you enabled two-factor authentication for your account, you will need to proi
    "username":"test"
 }
 ```
-The `session_id` field can be used to login again if your connection dropped and needs to reconnect. This avoids uesr interaction if your two-factor authenticaiton is enabled. To achieve that, just use the following request. Please notice that `session_id` only last one hour after you disconnnect.
+The `session_id` field can be used to login again if your connection dropped and needs to reconnect. This avoids user interaction if your two-factor authenticaiton is enabled. To achieve that, just use the following request. Please notice that `session_id` only last one hour after you disconnnect.
 ```json
 {  
    "request":"login",
