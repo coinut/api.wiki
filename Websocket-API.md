@@ -733,7 +733,7 @@ First, a snapshot will be sent to the client:
 {
   "status": [
     "OK"
-  ]
+  ],
   "expiry_time": 1481889600000000,
   "nonce": 779772099,
   "reply": "option_chain",
