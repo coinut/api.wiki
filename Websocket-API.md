@@ -1,3 +1,14 @@
+## Table of Contents
+* [Connection](#Connection)
+    * [Fetch spot trading instruments](#fetch-spot-trading-instruments)
+    * [Get realtime ticks](#get-realtime-ticks)
+    * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
+    * [Get market trades](#get-market-trades)
+    * [Login](#login)
+    * [Submit orders](#submit-orders)
+* [Spot Trading](#spot-trading)
+* [Derivative Trading](#derivative-trading)
+
 ## Connection
 * Websocket endpoint: ws://128.199.220.240:10000/ 
 * Protocol: ws_server
