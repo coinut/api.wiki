@@ -16,25 +16,31 @@
     * [Cancel orders in batch mode](#cancel-orders-in-batch-mode)
     * [Get your history trades](#get-your-history-trades)
 * [Derivative Trading](#derivative-trading)
+    * [Get the underlying index ticks](#get-the-underlying-index-ticks)
+    * [Get derivative instruments](#get-derivative-instruments)
+    * [Get option chain](#get-option-chain)
+    * [Get history positions](#get-history-positions)
+    * [Get open orders](#get-open-orders)
+    * [Get open positions](#get-open-positions)
 
 ## Connection
 ### Establish a connection
-* Websocket endpoint: ws://128.199.220.240:10000/ 
+* Websocket endpoint: ws://128.199.220.240:10000/
 * Protocol: ws_server
-* Requests per second shall not exceed 30; otherwise the connection will be closed. 
+* Requests per second shall not exceed 30; otherwise the connection will be closed.
 
 ### Heartbeats
-Heartbeats can be used to maintain a connection or check the status of a connection. 
+Heartbeats can be used to maintain a connection or check the status of a connection.
 #### Request
 ```json
 {"request":"hb","nonce":363747232}
 ```
 #### Reply
 ```json
-{  
+{
    "nonce":363747232,
    "reply":"hb",
-   "status":[  
+   "status":[
       "OK"
    ]
 }
@@ -73,15 +79,15 @@ Heartbeats can be used to maintain a connection or check the status of a connect
   ]
 }
 ```
-* `inst_id` will stay the same in one websocket session but may change occasionally. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies. 
+* `inst_id` will stay the same in one websocket session but may change occasionally. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies.
 
 ### Get realtime ticks
 #### Request
 ```json
 {"request":"inst_tick","inst_id":1, "subscribe": true, "nonce":615146544}
 ```
-* `subscribe` is only needed when you need updates when new ticks are generated; otherwise, don't set it. 
-* once you start to subscribe the ticks for one instrument, use this request with `subscribe` set as `false` to unsubscribe. 
+* `subscribe` is only needed when you need updates when new ticks are generated; otherwise, don't set it.
+* once you start to subscribe the ticks for one instrument, use this request with `subscribe` set as `false` to unsubscribe.
 #### Reply
 ```json
 {
@@ -107,12 +113,12 @@ Heartbeats can be used to maintain a connection or check the status of a connect
 {"request":"inst_order_book","inst_id":1, "subscribe": true, "nonce":704114816}
 ```
 * `inst_id` is required
-* `subscribe` is optional. It's needed only if you need incremental updates. 
-* To unsubscribe, use this request with `subscribe` set as `false`. 
+* `subscribe` is optional. It's needed only if you need incremental updates.
+* To unsubscribe, use this request with `subscribe` set as `false`.
 #### Response
 The server will immediately return a snapshot of the current orderbook as the following:
 ```json
-{ 
+{
   "buy":
    [ { "count": 7, "price": "750.00000000", "qty": "0.07000000" },
      { "count": 1, "price": "751.00000000", "qty": "0.01000000" },
@@ -124,7 +130,7 @@ The server will immediately return a snapshot of the current orderbook as the fo
   "inst_id": 1,
   "nonce": 704114816,
   "reply": "inst_order_book",
-  "status": [ "OK" ] 
+  "status": [ "OK" ]
 }
 ```
 After that, whenever the orderbook changes, the server will push incremental updates (if `subscribe` is set as `true` in the request):
@@ -136,17 +142,17 @@ After that, whenever the orderbook changes, the server will push incremental upd
   "qty": "0.07000000",
   "reply": "inst_order_book_update",
   "side": "BUY",
-  "trans_id": 169384 
+  "trans_id": 169384
 }
 ```
-To use the incremental update, first find an entry in the original orderbook with the same `price` field, and then replace that entry with this new update if `qty` is not 0. If `qty` is 0, the original entry needs to be deleted. If no such entry is found, insert this update into the original orderbook. 
+To use the incremental update, first find an entry in the original orderbook with the same `price` field, and then replace that entry with this new update if `qty` is not 0. If `qty` is 0, the original entry needs to be deleted. If no such entry is found, insert this update into the original orderbook.
 
 ### Get market trades
 #### Request
 ```json
 {"request":"inst_trade", "subscribe": true, "inst_id":1,"nonce":450319518}
 ```
-* `subscirbe` is only needed if you need incremental updates. 
+* `subscirbe` is only needed if you need incremental updates.
 #### Response
 A snapshot will be returned immediately from the server.
 ```json
@@ -184,10 +190,10 @@ A snapshot will be returned immediately from the server.
       "side": "BUY",
       "timestamp": 1481193007342874,
       "trans_id": 169502
-    }]   
+    }]
 }
 ```
-And updates will come after that (Some updates may come before the snapshot. You may check the `trans_id` field for the chronological order of them): 
+And updates will come after that (Some updates may come before the snapshot. You may check the `trans_id` field for the chronological order of them):
 ```json
 {
   "inst_id": 1,
@@ -201,7 +207,7 @@ And updates will come after that (Some updates may come before the snapshot. You
 ### Authentication
 #### Request
 ```json
-{  
+{
    "request":"login",
    "username":"test",
    "password":"Abcdefg12345",
@@ -210,7 +216,7 @@ And updates will come after that (Some updates may come before the snapshot. You
 ```
 If you enabled two-factor authentication for your account, you will need to proivde an OTP field as well like the following:
 ```json
-{  
+{
    "request":"login",
    "username":"test",
    "password":"Abcdefg12345",
@@ -221,7 +227,7 @@ If you enabled two-factor authentication for your account, you will need to proi
 
 #### Reply
 ```json
-{  
+{
    "api_key":"b46e658f-d4c4-433c-b032-093423b1aaa4",
    "country":"NA",
    "email":"tester@test.com",
@@ -229,7 +235,7 @@ If you enabled two-factor authentication for your account, you will need to proi
    "lang":"en_US",
    "nonce":829055385,
    "otp_enabled":false,
-   "products_enabled":[  
+   "products_enabled":[
       "SPOT",
       "FUTURE",
       "BINARY_OPTION",
@@ -237,7 +243,7 @@ If you enabled two-factor authentication for your account, you will need to proi
    ],
    "reply":"login",
    "session_id":"f8833081-af69-4266-904d-eea088cdcc52",
-   "status":[  
+   "status":[
       "OK"
    ],
    "timezone":"Asia/Singapore",
@@ -247,7 +253,7 @@ If you enabled two-factor authentication for your account, you will need to proi
 ```
 The `session_id` field can be used to login again if your connection dropped and needs to reconnect. This avoids user interaction if your two-factor authenticaiton is enabled. To achieve that, just use the following request. Please notice that `session_id` only last one hour after you disconnnect.
 ```json
-{  
+{
    "request":"login",
    "username":"test",
    "session_id":"f8833081-af69-4266-904d-eea088cdcc52",
@@ -283,12 +289,12 @@ The `session_id` field can be used to login again if your connection dropped and
   "trans_id": 15159032
 }
 ```
-* If you only trade spots, `floating_pl`, `initial_margin`, `realized_pl`, `maintenance_margin`, and `equity` can be ignored. 
+* If you only trade spots, `floating_pl`, `initial_margin`, `realized_pl`, `maintenance_margin`, and `equity` can be ignored.
 
 ### Submit an order
 #### Request
 ```json
-{  
+{
    "request":"new_order",
    "nonce": 956475204,
    "inst_id":1,
@@ -298,20 +304,20 @@ The `session_id` field can be used to login again if your connection dropped and
    "side":"SELL"
 }
 ```
-* `inst_id` is the id of the instrument returned by the `inst_list` API. 
-* `price` is the price for a limit order. Market orders do not need this field. 
-* `qty` is the quantity you want to buy or sell. 
+* `inst_id` is the id of the instrument returned by the `inst_list` API.
+* `price` is the price for a limit order. Market orders do not need this field.
+* `qty` is the quantity you want to buy or sell.
 * `client_ord_id` is an arbitrary unsigned 32 bit integer that is used by the client to identify the order
 * side BUY/SELL
 
 #### Response
-There are three kinds of responses: accepted, filled, and rejected. 
+There are three kinds of responses: accepted, filled, and rejected.
 ##### (i) Accepted
-If an order cannot be fully filled immediately but may be able to be filled later, the order will be inserted into the exchange's orderbook, and a reply with `order_accepted` will be returned to the user. This only appplies to a limit order. A market order will never receive an `order_accepted` reply. 
+If an order cannot be fully filled immediately but may be able to be filled later, the order will be inserted into the exchange's orderbook, and a reply with `order_accepted` will be returned to the user. This only appplies to a limit order. A market order will never receive an `order_accepted` reply.
 ```json
-   {  
+   {
       "nonce":956475204,
-      "status":[  
+      "status":[
          "OK"
       ],
       "order_id":1,
@@ -392,21 +398,21 @@ The format of `order_reject` replies is as the following.
 ```
 
 ### Submit orders in batch mode
-Liquidity providers may need to submit multiple orders at once. This API enables that. 
+Liquidity providers may need to submit multiple orders at once. This API enables that.
 #### Request
 ```json
-{  
+{
    "request":"new_orders",
    "nonce":621701555,
-   "orders":[  
-      {  
+   "orders":[
+      {
          "inst_id":1,
          "price":"750.581",
          "qty":"0.01",
          "client_ord_id":50001345,
          "side":"SELL"
       },
-      {  
+      {
          "inst_id":1,
          "price":"750.321",
          "qty":"0.01",
@@ -416,7 +422,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
    ]
 }
 ```
-* `orders` array shall include all orders' information. The maximum number of orders per batch should not exceed `1000`. 
+* `orders` array shall include all orders' information. The maximum number of orders per batch should not exceed `1000`.
 #### Response
 ```json
 [
@@ -454,7 +460,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
   }
 ]
 ```
-* Orders are executed one by one following the order in the request. 
+* Orders are executed one by one following the order in the request.
 * The response is an array containing each order's result.
 
 ### Get open orders
@@ -502,7 +508,7 @@ Accepted orders will also become part of the user's open orders. Therefore, to i
 ```json
 {"request":"cancel_order","inst_id":1,"order_id":39,"nonce":547201672}
 ```
-* `inst_id` and `order_id` are all required. 
+* `inst_id` and `order_id` are all required.
 
 #### Response
 If successful, the result is similar to following
@@ -519,14 +525,14 @@ If successful, the result is similar to following
 ### Cancel orders in batch mode
 #### Request
 ```json
-{  
+{
    "request":"cancel_orders",
-   "entries":[  
-      {  
+   "entries":[
+      {
          "inst_id":1,
          "order_id":332
       },
-      {  
+      {
          "inst_id":1,
          "order_id":329
       }
@@ -534,7 +540,7 @@ If successful, the result is similar to following
    "nonce":547201672
 }
 ```
-* The maximum number of orders can be canceled in one request is `1000`. 
+* The maximum number of orders can be canceled in one request is `1000`.
 
 #### Response
 ```json
@@ -566,7 +572,7 @@ If successful, the result is similar to following
 ```json
 {"request":"trade_history","inst_id":1,"start":1,"limit":2,"nonce":326181726}
 ```
-* start and limit are for pagination and are optional. The default value for `start` is `0`, and `limit` `100`. 
+* start and limit are for pagination and are optional. The default value for `start` is `0`, and `limit` `100`.
 #### Reply
 ```json
 {
@@ -620,4 +626,365 @@ If successful, the result is similar to following
   ]
 }
 ```
-`order_filled` messages should be incorporated as incremental updates of history trades. 
+`order_filled` messages should be incorporated as incremental updates of history trades.
+
+## Derivative Trading
+Derivative trading uses all APIs for spot trading. Besides those, there are a few more APIs specific to derivative trading.
+
+### Get the underlying index ticks
+The Bitcoin price used for settling the derivatives is indicated by `XBTCUSD`. It's an aggregation of major Bitcoin exchanges's prices.
+#### Request
+```json
+{"request":"index_tick","asset":"XBTCUSD", "subscrube": true, "nonce":943640764}
+```
+* To obtain the tick once instead of subscribing, remove the `subscribe` field.
+* To unsubscribe, use this request with `subscribe` set as `false`.
+#### Reply
+```json
+{
+   "asset":"XBTCUSD",
+   "price":"779.20722200",
+   "reply":"index_tick",
+   "timestamp":1481768258595336
+}
+```
+If subscribed, ticks like this will be streamed to the client continuously.
+
+### Get derivative instruments
+#### Request
+```json
+{"nonce": 426281459, "sec_type": "FUTURE", "request": "inst_list"}
+```
+* `sec_type` can be `FUTURE`, `OPTION`, or `BINARY_OPTION`.
+#### Reply
+```json
+{
+  "nonce": 426281459,
+  "reply": "inst_list",
+  "FUTURE": {
+    "XBTCUSD": {
+      "1491696000000000": {
+        "1.00000000": 138173
+      },
+      "1491091200000000": {
+        "1.00000000": 71932
+      }
+    }
+  },
+  "status": [
+    "OK"
+  ]
+}
+```
+where `1491696000000000` is the expiry time, `1.00000000` contract size, and `138173` inst_id. 
+
+If the request's `sec_type` is option, a reply like the following will be returned.
+```json
+{  
+   "nonce":570339372,
+   "reply":"inst_list",
+   "status":[  
+      "OK"
+   ],
+   "OPTION":{  
+      "XBTCUSD":{  
+         "1491696000000000":{  
+            "PUT":{  
+               "1.00000000":{  
+                  "965.00000000":138140,
+                  "995.00000000":141663
+               }
+            },
+            "CALL":{  
+               "1.00000000":{  
+                  "965.00000000":138140,
+                  "995.00000000":141663
+               }
+            }
+         }
+      }
+   }
+}
+```
+where `1491696000000000` is expiry time, `1.00000000` contract size, `965.00000000` strike price, and `138140` inst_id.
+
+For `BINARY_OPTION`, the result is similar to the above. 
+
+### Get option chain
+An option chain is simply a list of all the put and call options of different strike prices along with their premiums for a given expiry time.
+
+To get an option chain, the following request can be used:
+#### Request
+```json
+{
+   "request":"option_chain",
+   "sec_type":"BINARY_OPTION",
+   "asset":"XBTCUSD",
+   "expiry_time":1481889600000000,
+   "subscribe":true,
+   "nonce":779772099
+}
+```
+* `sec_type` can be "BINARY_OPTION" or "OPTION".
+
+#### Reply
+First, a snapshot will be sent to the client:
+```json
+{
+  "status": [
+    "OK"
+  ]
+  "expiry_time": 1481889600000000,
+  "nonce": 779772099,
+  "reply": "option_chain",
+  "sec_type": "BINARY_OPTION",
+  "asset": "XBTCUSD",
+  "entries": [
+    {
+      "CALL": {
+        "highest_buy": "0.00000000",
+        "inst_id": 472619,
+        "last": "0.00000000",
+        "lowest_sell": "0.00000000",
+        "open_interest": "0.00000000",
+        "volume": "0.00000000"
+      },
+      "PUT": {
+        "highest_buy": "0.00000000",
+        "inst_id": 472620,
+        "last": "0.00000000",
+        "lowest_sell": "0.00000000",
+        "open_interest": "0.00000000",
+        "volume": "0.00000000"
+      },
+      "strike": "700.00000000"
+    },
+    {
+      "CALL": {
+        "highest_buy": "0.00000000",
+        "inst_id": 472621,
+        "last": "0.00000000",
+        "lowest_sell": "0.00000000",
+        "open_interest": "0.00000000",
+        "volume": "0.00000000"
+      },
+      "PUT": {
+        "highest_buy": "0.00000000",
+        "inst_id": 472622,
+        "last": "0.00000000",
+        "lowest_sell": "0.00000000",
+        "open_interest": "0.00000000",
+        "volume": "0.00000000"
+      },
+      "strike": "701.00000000"
+    }
+  ]
+}
+```
+where every entry in the option chain describes both a call and a put of the same strike price.
+
+After that, incremental updates will be sent as the following:
+```json
+{
+  "asset": "XBTCUSD",
+  "expiry_time": 1481889600000000,
+  "highest_buy": "0.00000000",
+  "inst_id": 472790,
+  "last": "1.00000000",
+  "lowest_sell": "1.00000000",
+  "open_interest": "6.00000000",
+  "reply": "option_chain_update",
+  "sec_type": "BINARY_OPTION",
+  "timestamp": 1481888526933966,
+  "trans_id": 2766859,
+  "volume": "6.00000000"
+}
+```
+
+### Get history positions
+#### Request
+```json
+{"request":"position_history","start":0,"limit":100,"nonce":907741043}
+```
+#### Reply
+The result is like the following. The positions field gives very position's position_id, instrument, open_timestamp, asset_at_expiry (if it's exercised) and the detailed cost and qty records generated whenever the position's cost or qty changes.
+```json
+{
+  "nonce": 907741043,
+  "positions": [
+    {
+      "asset_at_expiry": "1014.04930900",
+      "inst": {
+        "asset": "XBTCUSD",
+        "contract_size": "0.01000000",
+        "expiry_time": 1483354200000000,
+        "inst_id": 1549582,
+        "option_type": "CALL",
+        "sec_type": "BINARY_OPTION"
+      },
+      "open_timestamp": 1483353904315957,
+      "position_id": 21,
+      "records": [
+        {
+          "cost": "0.00100000",
+          "qty": "1.00000000",
+          "timestamp": 1483353904000000
+        }
+      ]
+    },
+    {
+      "inst": {
+        "asset": "XBTCUSD",
+        "contract_size": "0.01000000",
+        "expiry_time": 1483383300000000,
+        "inst_id": 1552716,
+        "option_type": "CALL",
+        "sec_type": "BINARY_OPTION"
+      },
+      "open_timestamp": 1483383108597332,
+      "position_id": 23,
+      "records": [
+        {
+          "cost": "0.00100000",
+          "qty": "1.00000000",
+          "timestamp": 1483383108000000
+        },
+        {
+          "cost": "0.00300000",
+          "qty": "3.00000000",
+          "timestamp": 1483383112000000
+        },
+        {
+          "cost": "0.00200000",
+          "qty": "2.00000000",
+          "timestamp": 1483383110000000
+        }
+      ]
+    }
+  ],
+  "reply": "position_history",
+  "status": [
+    "OK"
+  ],
+  "total_number": 3
+}
+```
+
+### Get open orders
+#### Request
+```json
+{
+   "request":"user_open_orders",
+   "nonce":314395326,
+   "sec_type":"BINARY_OPTION"
+}
+```
+#### Reply
+```json
+{
+    "nonce": 314395326,
+    "reply": "user_open_orders",
+    "status": [
+        "OK"
+    ],
+    "orders": [
+        {
+            "order_id": 722575,
+            "open_qty": "1.00000000",
+            "price": "0.00500000",
+            "inst_id": 1561736,
+            "client_ord_id": 411835349,
+            "timestamp": 1483464040290725,
+            "qty": "1.00000000",
+            "side": "SELL"
+        },
+        {
+            "order_id": 722576,
+            "open_qty": "1.00000000",
+            "price": "0.00500000",
+            "inst_id": 1561736,
+            "client_ord_id": 411837384,
+            "timestamp": 1483464042292130,
+            "qty": "1.00000000",
+            "side": "SELL"
+        },
+    ],
+    "trans_id": 34284509
+}
+```
+
+### Get open positions
+#### Request
+Positions of an instrument can be retrieved through the following request
+```json
+{"request": "user_open_positions", "inst_id": 65971, "nonce": 590172445}
+```
+where `inst_id` can be replaced by other instrument properties to form a more general query. Those properties can be: `sec_type`, `asset`, `expiry_time`, `strike`, `contract_size`, and `option_type`.
+
+For example, to query the user's option positions instead of future/binary option positions, the following request can be used.
+```json
+{"request": "user_open_positions", "sec_type": "OPTOIN"}
+```
+#### Reply
+```json
+{
+    "nonce": 590172445,
+    "positions": [
+        {
+            "position_id": 1,
+            "cost": "0.01000000",
+            "qty": "1.00000000",
+            "open_timestamp": 1481527299023844,
+            "inst_id": 65971
+        }
+    ],
+    "status": [
+        "OK"
+    ],
+    "trans_id": 495852,
+    "reply": "user_open_positions"
+}
+```
+Whenever a position is created/changed/exercised, a `user_position_update` message will be sent to the client. The format of the messages are as the following
+
+##### Position created/quantity changed
+```json
+{
+    "nonce": 590172445,
+    "position": [
+        {
+            "position_id": 1,
+            "cost": "0.01000000",
+            "qty": "1.00000000",
+            "open_timestamp": 1481527299023844,
+            "inst_id": 65971
+        }
+    ],
+    "status": [
+        "OK"
+    ],
+    "trans_id": 495852,
+    "reply": "user_position_update"
+}
+```
+##### Position exercised
+```json
+{
+    "nonce": 590172445,
+    "position": [
+        {
+            "position_id": 1,
+            "cost": "0.01000000",
+            "qty": "1.00000000",
+            "open_timestamp": 1481527299023844,
+            "inst_id": 65971
+        }
+    ],
+    "asset_at_expiry": "951.53451200",
+    "status": [
+        "OK"
+    ],
+    "trans_id": 495852,
+    "reply": "user_position_update"
+}
+```
