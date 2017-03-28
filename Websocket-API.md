@@ -9,7 +9,7 @@
     * [Get market trades](#get-market-trades)
     * [Authentication](#authentication)
     * [Get account balance](#get-account-balance)
-    * [Submit orders](#submit-orders)
+    * [Submit an order](#submit-an-order)
     * [Submit orders in batch mode](#submit-orders-in-batch-mode)
     * [Get open orders](#get-open-orders)
     * [Cancel an order](#cancel-an-order)
@@ -284,7 +284,7 @@ The `session_id` field can be used to login again if your connection dropped and
 ```
 * If you only trade spots, `floating_pl`, `initial_margin`, `realized_pl`, `maintenance_margin`, and `equity` can be ignored. 
 
-### Submit orders
+### Submit an order
 #### Request
 ```json
 {  
@@ -514,6 +514,51 @@ If successful, the result is similar to following
     ]
   }
 ```
+
+### Cancel orders in batch mode
+#### Request
+```json
+{  
+   "request":"cancel_orders",
+   "entries":[  
+      {  
+         "inst_id":1,
+         "order_id":332
+      },
+      {  
+         "inst_id":1,
+         "order_id":329
+      }
+   ],
+   "nonce":547201672
+}
+```
+* The maximum number of orders can be canceled in one request is `1000`. 
+
+#### Response
+```json
+{
+  "nonce": 8940659,
+  "reply": "cancel_orders",
+  "status": [
+    "OK"
+  ],
+  "results": [
+    {
+      "order_id": 329,
+      "status": "OK",
+      "inst_id": 1
+    },
+    {
+      "order_id": 332,
+      "status": "OK",
+      "inst_id": 1
+    }
+  ],
+  "trans_id": 15166063
+}
+```
+* The `results` field contains each order's cancel request result.
 
 ### Get your history trades
 #### Request
