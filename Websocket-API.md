@@ -358,8 +358,73 @@ The format of `order_reject` replies is as the following.
 }
 ```
 
-### Get open orders
+### Submit orders in batch mode
+Liquidity providers may need to submit multiple orders at once. This API enables that. 
+#### Request
+```json
+{  
+   "request":"new_orders",
+   "nonce":621701555,
+   "orders":[  
+      {  
+         "inst_id":1,
+         "price":"750.581",
+         "qty":"0.01",
+         "client_ord_id":50001345,
+         "side":"SELL"
+      },
+      {  
+         "inst_id":1,
+         "price":"750.321",
+         "qty":"0.01",
+         "client_ord_id":50001346,
+         "side":"BUY"
+      }
+   ]
+}
+```
+* `orders` array shall include all orders' information. The maximum number of orders per batch should not exceed `1000`. 
+#### Response
+```json
+[
+  {
+    "nonce": 621701555,
+    "status": [
+      "OK"
+    ],
+    "order_id": 331,
+    "open_qty": "0.01000000",
+    "price": "750.58100000",
+    "inst_id": 1,
+    "client_ord_id": 50001345,
+    "timestamp": 1490713990542441,
+    "reply": "order_accepted",
+    "qty": "0.01000000",
+    "side": "SELL",
+    "trans_id": 15155495
+  },
+  {
+    "nonce": 621701555,
+    "status": [
+      "OK"
+    ],
+    "order_id": 332,
+    "open_qty": "0.01000000",
+    "price": "750.32100000",
+    "inst_id": 1,
+    "client_ord_id": 50001346,
+    "timestamp": 1490713990542441,
+    "reply": "order_accepted",
+    "qty": "0.01000000",
+    "side": "BUY",
+    "trans_id": 15155497
+  }
+]
+```
+* Orders are executed one by one following the order in the request. 
+* The response is an array containing each order's result.
 
+### Get open orders
 #### Request
 ```json
 {"request": "user_open_orders", "nonce": 1234, "inst_id": 1}
