@@ -1,5 +1,6 @@
 ## Table of Contents
 * [Connection](#Connection)
+* [Spot Trading](#spot-trading)
     * [Fetch spot trading instruments](#fetch-spot-trading-instruments)
     * [Get realtime ticks](#get-realtime-ticks)
     * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
@@ -9,7 +10,6 @@
     * [Get open orders](#get-open-orders)
     * [Cancel an order](#cancel-an-order)
     * [Get your history trades](#get-your-history-trades)
-* [Spot Trading](#spot-trading)
 * [Derivative Trading](#derivative-trading)
 
 ## Connection
