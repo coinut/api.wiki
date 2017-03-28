@@ -13,6 +13,7 @@
     * [Submit orders in batch mode](#submit-orders-in-batch-mode)
     * [Get open orders](#get-open-orders)
     * [Cancel an order](#cancel-an-order)
+    * [Cancel orders in batch mode](#cancel-orders-in-batch-mode)
     * [Get your history trades](#get-your-history-trades)
 * [Derivative Trading](#derivative-trading)
 
