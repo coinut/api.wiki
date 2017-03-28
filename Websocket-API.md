@@ -1,5 +1,7 @@
 ## Table of Contents
 * [Connection](#connection)
+    * [Establish a connection](#establish-a-connection)
+    * [Heartbeats](#heartbeats)
 * [Spot Trading](#spot-trading)
     * [Fetch spot trading instruments](#fetch-spot-trading-instruments)
     * [Get realtime ticks](#get-realtime-ticks)
@@ -13,9 +15,27 @@
 * [Derivative Trading](#derivative-trading)
 
 ## Connection
+### Establish a connection
 * Websocket endpoint: ws://128.199.220.240:10000/ 
 * Protocol: ws_server
+* Requests per second shall not exceed 30; otherwise the connection will be closed. 
 
+### Heartbeats
+Heartbeats can be used to maintain a connection or check the status of a connection. 
+#### Request
+```json
+{"request":"hb","nonce":363747232}
+```
+#### Reply
+```json
+{  
+   "nonce":363747232,
+   "reply":"hb",
+   "status":[  
+      "OK"
+   ]
+}
+```
 ## Spot Trading
 
 ### Fetch spot trading instruments
