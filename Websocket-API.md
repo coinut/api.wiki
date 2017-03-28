@@ -1,5 +1,5 @@
 ## Table of Contents
-* [Connection](#Connection)
+* [Connection](#connection)
 * [Spot Trading](#spot-trading)
     * [Fetch spot trading instruments](#fetch-spot-trading-instruments)
     * [Get realtime ticks](#get-realtime-ticks)
