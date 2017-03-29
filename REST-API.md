@@ -1,0 +1,22 @@
+## Table of Contents
+* [Connection](#connection)
+* [Authentication](#authentication)
+* [APIs](#apis)
+
+## Connection
+Endpoint: http://128.199.220.240:9000
+
+## Authentication
+Our REST APIs use HMAC-SHA256 to authenticate users. To authenticate, simply put your username and signature in the HTTP header part:
+```
+X-USER: <your username> 
+X-SIGNATURE: HMAC-SHA256(<your api key>, payload)
+```
+Your API key can be found on the Settings page, and you should never disclose it to anyone else. To verify your HMAC-SHA256 function, check this example
+```
+HMAC-SHA256('bb8a56ceabe7e247fe0b32205e6fce26aac5', 'coinut') = 'ac9315dccd191d097a36c7db5b2d633091c0034708c2b1cb340ae8aaccd79830'
+```
+The payloads for APIs that require authentication are JSON dictionaries. For your security, you should put a nonce field in the dictionary with a monotonically increasing integer value to avoid replay attack. 
+
+## APIs
+Our REST APIs contain all [Websocket APIs](https://github.com/coinut/api/wiki/Websocket-API). The only difference is that our REST APIs do not support incremental updates. Therefore, all `subscribe` fields in the [Websocket APIs](https://github.com/coinut/api/wiki/Websocket-API) have no effect. If you need incremental updates, please use [Websocket APIs](https://github.com/coinut/api/wiki/Websocket-API) instead. 
