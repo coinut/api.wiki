@@ -256,7 +256,7 @@ If you enabled two-factor authentication for your account, you will need to proi
    "username":"test"
 }
 ```
-The `session_id` field can be used to login again if your connection dropped and needs to reconnect. This avoids user interaction if your two-factor authenticaiton is enabled. To achieve that, just use the following request. Please notice that `session_id` only last one hour after you disconnnect.
+The `session_id` field can be used to login again if your connection dropped and needs to reconnect. This avoids user interaction if your two-factor authentication is enabled. To achieve that, just use the following request. Please notice that `session_id` only last one hour after you disconnect.
 ```json
 {
    "request":"login",
@@ -311,14 +311,14 @@ The `session_id` field can be used to login again if your connection dropped and
 ```
 * `inst_id` is the id of the instrument returned by the `inst_list` API.
 * `price` is the price for a limit order. Market orders do not need this field.
-* `qty` is the quantity you want to buy or sell.
-* `client_ord_id` is an arbitrary unsigned 32 bit integer that is used by the client to identify the order
+* `qty` is the quantity you that want to buy or sell.
+* `client_ord_id` is an arbitrary unsigned 32-bit integer that is used by the client to identify the order
 * side BUY/SELL
 
 #### Response
 There are three kinds of responses: accepted, filled, and rejected.
 ##### (i) Accepted
-If an order cannot be fully filled immediately but may be able to be filled later, the order will be inserted into the exchange's orderbook, and a reply with `order_accepted` will be returned to the user. This only appplies to a limit order. A market order will never receive an `order_accepted` reply.
+If an order cannot be fully filled immediately but may be able to be filled later, the order will be inserted into the exchange's orderbook, and a reply with `order_accepted` will be returned to the user. This only applies to a limit order. A market order will never receive an `order_accepted` reply.
 ```json
    {
       "nonce":956475204,
@@ -506,7 +506,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
     ]
 }
 ```
-Accepted orders will also become part of the user's open orders. Therefore, to incrementally update the user's open orders list, first use this `user_open_orders` request, and then listen to `order_accepted`  messages. There is no need to subscribe or unsubscribe `order_accepted` messages. They are always delievered to all websocket connections belonging to the user.
+Accepted orders will also become part of the user's open orders. Therefore, to incrementally update the user's open orders list, first use this `user_open_orders` request, and then listen to `order_accepted`  messages. There is no need to subscribe or unsubscribe `order_accepted` messages. They are always delivered to all websocket connections belonging to the user.
 
 ### Cancel an order
 #### Request
