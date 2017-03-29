@@ -14,7 +14,7 @@ X-SIGNATURE: HMAC-SHA256(<your api key>, payload)
 ```
 Your API key can be found on the Settings page, and you should never disclose it to anyone else. To verify your HMAC-SHA256 function, check this example
 ```
-HMAC-SHA256('bb8a56ceabe7e247fe0b32205e6fce26aac5', 'coinut') = 'ac9315dccd191d097a36c7db5b2d633091c0034708c2b1cb340ae8aaccd79830'
+HMAC-SHA256('b45e65ff-d4c4-433c-b032-093423b1aaa4', 'coinut') = 'aada24e7b52d439cefe84ad163e6ef39e0f6dd72326758200208561aa67b52fd'
 ```
 The payloads for APIs that require authentication are JSON dictionaries. For your security, you should put a nonce field in the dictionary with a monotonically increasing integer value to avoid replay attack. 
 
