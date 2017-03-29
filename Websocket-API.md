@@ -48,7 +48,7 @@ Heartbeats can be used to maintain a connection or check the status of a connect
 ```
 
 ### Nonce
-Each request should contain a monotonically increasing 32-bit integer nonce. Replies for a request contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
+Each request should contain a monotonically increasing 32-bit unsigned integer nonce. Replies for a request contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
 
 ## Spot Trading
 
