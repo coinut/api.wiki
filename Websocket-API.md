@@ -634,7 +634,7 @@ If successful, the result is similar to following
 `order_filled` messages should be incorporated as incremental updates of history trades.
 
 ## Derivative Trading
-Derivative trading uses all APIs for spot trading. Besides those, there are a few more APIs specific to derivative trading.
+Derivative trading uses all APIs for [spot trading](#spot-trading). Besides those, there are a few more APIs specific to derivative trading.
 
 ### Get the underlying index ticks
 The Bitcoin price used for settling the derivatives is indicated by `XBTCUSD`. It's an aggregation of major Bitcoin exchanges's prices.
