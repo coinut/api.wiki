@@ -716,7 +716,7 @@ where `1491696000000000` is expiry time, `1.00000000` contract size, `965.000000
 For `BINARY_OPTION`, the result is similar to the above. 
 
 ### Get option chain
-An option chain is simply a list of all the put and call options of different strike prices along with their premiums for a given expiry time.
+An option chain is simply a list of all the put and call options of different strike prices along with other related information for a given expiry time.
 
 To get an option chain, the following request can be used:
 #### Request
