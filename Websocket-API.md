@@ -4,7 +4,7 @@
     * [Heartbeats](#heartbeats)
     * [Nonce](#nonce)
 * [Spot Trading](#spot-trading)
-    * [Get spot trading instruments](#fetch-spot-trading-instruments)
+    * [Get spot trading instruments](#get-spot-trading-instruments)
     * [Get realtime ticks](#get-realtime-ticks)
     * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
     * [Get market trades](#get-market-trades)
