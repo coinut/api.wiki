@@ -61,27 +61,29 @@ Each request should contain a monotonically increasing 32-bit unsigned integer n
 #### Response
 ```json
 {
-  "SPOT": {
-    "LTCBTC": [
-      {
-        "base": "LTC",
-        "inst_id": 1,
-        "quote": "BTC"
-      }
-    ],
-    "ETHBTC": [
-      {
-        "quote": "BTC",
-        "base": "ETH",
-        "inst_id": 2
-      }
-    ]
-  },
-  "nonce": 391166762,
-  "reply": "inst_list",
-  "status": [
-    "OK"
-  ]
+   "SPOT":{
+      "LTCBTC":[
+         {
+            "base":"LTC",
+            "inst_id":1,
+            "decimal_places":5,
+            "quote":"BTC"
+         }
+      ],
+      "ETHBTC":[
+         {
+            "quote":"BTC",
+            "base":"ETH",
+            "decimal_places":5,
+            "inst_id":2
+         }
+      ]
+   },
+   "nonce":391166762,
+   "reply":"inst_list",
+   "status":[
+      "OK"
+   ]
 }
 ```
 * `inst_id` will stay the same in one websocket session but may change occasionally. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies.
@@ -664,46 +666,64 @@ If subscribed, ticks like this will be streamed to the client continuously.
 #### Reply
 ```json
 {
-  "nonce": 426281459,
-  "reply": "inst_list",
-  "FUTURE": {
-    "XBTCUSD": {
-      "1491696000000000": {
-        "1.00000000": 138173
-      },
-      "1491091200000000": {
-        "1.00000000": 71932
+   "nonce":426281459,
+   "reply":"inst_list",
+   "FUTURE":{
+      "XBTCUSD":{
+         "1491696000000000":{
+            "1.00000000":{
+               "inst_id":138173,
+               "decimal_places":4
+            }
+         },
+         "1491091200000000":{
+            "1.00000000":{
+               "inst_id":71932,
+               "decimal_places":4
+            }
+         }
       }
-    }
-  },
-  "status": [
-    "OK"
-  ]
+   },
+   "status":[
+      "OK"
+   ]
 }
 ```
 where `1491696000000000` is the expiry time, `1.00000000` contract size, and `138173` inst_id. 
 
 If the request's `sec_type` is option, a reply like the following will be returned.
 ```json
-{  
+{
    "nonce":570339372,
    "reply":"inst_list",
-   "status":[  
+   "status":[
       "OK"
    ],
-   "OPTION":{  
-      "XBTCUSD":{  
-         "1491696000000000":{  
-            "PUT":{  
-               "1.00000000":{  
-                  "965.00000000":138140,
-                  "995.00000000":141663
+   "OPTION":{
+      "XBTCUSD":{
+         "1491696000000000":{
+            "PUT":{
+               "1.00000000":{
+                  "965.00000000":{
+                     "decimal_places":4,
+                     "inst_id":138140
+                  },
+                  "995.00000000":{
+                     "decimal_places":4,
+                     "inst_id":141663
+                  }
                }
             },
-            "CALL":{  
-               "1.00000000":{  
-                  "965.00000000":138140,
-                  "995.00000000":141663
+            "CALL":{
+               "1.00000000":{
+                  "965.00000000":{
+                     "decimal_places":4,
+                     "inst_id":138139
+                  },
+                  "995.00000000":{
+                     "decimal_places":4,
+                     "inst_id":141662
+                  }
                }
             }
          }
