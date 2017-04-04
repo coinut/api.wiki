@@ -86,7 +86,8 @@ Each request should contain a monotonically increasing 32-bit unsigned integer n
    ]
 }
 ```
-* `inst_id` will stay the same in one websocket session but may change occasionally. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies.
+* `inst_id`, the id of the instrument, will stay the same in one websocket session but may change occasionally. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies.
+* `decimal_places` is the number of decimal places of the price. 
 
 ### Get realtime ticks
 #### Request
@@ -731,7 +732,7 @@ If the request's `sec_type` is option, a reply like the following will be return
    }
 }
 ```
-where `1491696000000000` is expiry time, `1.00000000` contract size, `965.00000000` strike price, and `138140` inst_id.
+where `1491696000000000` is expiry time, `1.00000000` contract size, `965.00000000` strike price.
 
 For `BINARY_OPTION`, the result is similar to the above. 
 
