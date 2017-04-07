@@ -706,10 +706,12 @@ If the request's `sec_type` is option, a reply like the following will be return
             "PUT":{
                "1.00000000":{
                   "965.00000000":{
+                     "conversion_rate": "1024.00000000",
                      "decimal_places":4,
                      "inst_id":138140
                   },
                   "995.00000000":{
+                     "conversion_rate": "1024.00000000",
                      "decimal_places":4,
                      "inst_id":141663
                   }
@@ -718,10 +720,12 @@ If the request's `sec_type` is option, a reply like the following will be return
             "CALL":{
                "1.00000000":{
                   "965.00000000":{
+                     "conversion_rate": "1024.00000000",
                      "decimal_places":4,
                      "inst_id":138139
                   },
                   "995.00000000":{
+                     "conversion_rate": "1024.00000000",
                      "decimal_places":4,
                      "inst_id":141662
                   }
@@ -732,7 +736,7 @@ If the request's `sec_type` is option, a reply like the following will be return
    }
 }
 ```
-where `1491696000000000` is expiry time, `1.00000000` contract size, `965.00000000` strike price.
+where `1491696000000000` is expiry time, `1.00000000` contract size, `965.00000000` strike price. `conversion_rate` is the rate for converting option payoff to BTC; this is required because our option is denoted using USD but settled in BTC.
 
 For `BINARY_OPTION`, the result is similar to the above. 
 
