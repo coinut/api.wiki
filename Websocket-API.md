@@ -834,69 +834,91 @@ After that, incremental updates will be sent as the following:
 ### Get history positions
 #### Request
 ```json
-{"request":"position_history","start":0,"limit":100,"nonce":907741043}
+{"request":"position_history","sec_type":"BINARY_OPTION","start":0,"limit":100,"nonce":907741043}
 ```
 #### Reply
 The result is like the following. The positions field gives very position's position_id, instrument, open_timestamp, asset_at_expiry (if it's exercised) and the detailed cost and qty records generated whenever the position's cost or qty changes.
 ```json
 {
-  "nonce": 907741043,
-  "positions": [
-    {
-      "asset_at_expiry": "1014.04930900",
-      "inst": {
-        "asset": "XBTCUSD",
-        "contract_size": "0.01000000",
-        "expiry_time": 1483354200000000,
-        "inst_id": 1549582,
-        "option_type": "CALL",
-        "sec_type": "BINARY_OPTION"
-      },
-      "open_timestamp": 1483353904315957,
-      "position_id": 21,
-      "records": [
-        {
-          "cost": "0.00100000",
-          "qty": "1.00000000",
-          "timestamp": 1483353904000000
-        }
-      ]
-    },
-    {
-      "inst": {
-        "asset": "XBTCUSD",
-        "contract_size": "0.01000000",
-        "expiry_time": 1483383300000000,
-        "inst_id": 1552716,
-        "option_type": "CALL",
-        "sec_type": "BINARY_OPTION"
-      },
-      "open_timestamp": 1483383108597332,
-      "position_id": 23,
-      "records": [
-        {
-          "cost": "0.00100000",
-          "qty": "1.00000000",
-          "timestamp": 1483383108000000
-        },
-        {
-          "cost": "0.00300000",
-          "qty": "3.00000000",
-          "timestamp": 1483383112000000
-        },
-        {
-          "cost": "0.00200000",
-          "qty": "2.00000000",
-          "timestamp": 1483383110000000
-        }
-      ]
-    }
-  ],
-  "reply": "position_history",
-  "status": [
-    "OK"
-  ],
-  "total_number": 3
+   "nonce":42911012,
+   "positions":[
+      {
+         "position_id":3,
+         "records":[
+            {
+               "commission":{
+                  "currency":"BTC",
+                  "amount":"0.00010000"
+               },
+               "fill_price":"0.00500000",
+               "trans_id":29954,
+               "fill_qty":"1.00000000",
+               "position":{
+                  "commission":{
+                     "currency":"BTC",
+                     "amount":"0.00010000"
+                  },
+                  "timestamp":1491682465757553,
+                  "open_price":"0.00500000",
+                  "realized_pl":"-0.00500000",
+                  "qty":"1.00000000"
+               }
+            },
+            {
+               "commission":{
+                  "currency":"BTC",
+                  "amount":"0.00010000"
+               },
+               "fill_price":"0.00500000",
+               "trans_id":29980,
+               "fill_qty":"1.00000000",
+               "position":{
+                  "commission":{
+                     "currency":"BTC",
+                     "amount":"0.00020000"
+                  },
+                  "timestamp":1491682467914024,
+                  "open_price":"0.00500000",
+                  "realized_pl":"-0.01000000",
+                  "qty":"2.00000000"
+               }
+            },
+            {
+               "commission":{
+                  "currency":"BTC",
+                  "amount":"0.00000000"
+               },
+               "asset_at_expiry":"1179.98578800",
+               "trans_id":30335,
+               "position":{
+                  "commission":{
+                     "currency":"BTC",
+                     "amount":"0.00020000"
+                  },
+                  "timestamp":1491682500525023,
+                  "open_price":"0.00500000",
+                  "realized_pl":"-0.01000000",
+                  "qty":"2.00000000"
+               }
+            }
+         ],
+         "inst":{
+            "expiry_time":1491682500000000,
+            "contract_size":"0.01000000",
+            "option_type":"CALL",
+            "inst_id":196,
+            "sec_type":"BINARY_OPTION",
+            "asset":"XBTCUSD",
+            "strike":"1180.50000000"
+         },
+         "open_timestamp":1491682465757553
+      }
+   ],
+   "status":[
+      "OK"
+   ],
+   "total_number":1,
+   "reply":"position_history"
 }
 ```
 
