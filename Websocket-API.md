@@ -968,21 +968,26 @@ For example, to query the user's option positions instead of future/binary optio
 #### Reply
 ```json
 {
-    "nonce": 590172445,
-    "positions": [
-        {
-            "position_id": 1,
-            "cost": "0.01000000",
-            "qty": "1.00000000",
-            "open_timestamp": 1481527299023844,
-            "inst_id": 65971
-        }
-    ],
-    "status": [
-        "OK"
-    ],
-    "trans_id": 495852,
-    "reply": "user_open_positions"
+   "nonce":590172445,
+   "positions":[
+      {
+         "position_id":1,
+         "commission":{
+            "currency":"BTC",
+            "amount":"0.00010000"
+         },
+         "open_price":"0.00100000",
+         "realized_pl":"0.00900000",
+         "qty":"0.00000000",
+         "open_timestamp":1481527299023844,
+         "inst_id":65971
+      }
+   ],
+   "status":[
+      "OK"
+   ],
+   "trans_id":495852,
+   "reply":"user_open_positions"
 }
 ```
 Whenever a position is created/changed/exercised, a `user_position_update` message will be sent to the client. The format of the messages are as the following
