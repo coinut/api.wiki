@@ -834,8 +834,13 @@ After that, incremental updates will be sent as the following:
 ### Get history positions
 #### Request
 ```json
-{"request":"position_history","sec_type":"BINARY_OPTION","start":0,"limit":100,"nonce":907741043}
-```
+{
+   "request":"position_history",
+   "sec_type":"BINARY_OPTION",
+   "start":0,
+   "limit":100,
+   "nonce":907741043
+}```
 #### Reply
 The result is like the following. The positions field gives very position's position_id, instrument, open_timestamp, asset_at_expiry (if it's exercised) and the detailed cost and qty records generated whenever the position's cost or qty changes.
 ```json
