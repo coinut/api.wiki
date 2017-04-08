@@ -844,50 +844,31 @@ After that, incremental updates will be sent as the following:
 ```
 
 #### Reply
-The result is like the following. The positions field gives very position's position_id, instrument, open_timestamp, asset_at_expiry (if it's exercised) and the detailed cost and qty records generated whenever the position's cost or qty changes.
+The result is like the following. The positions field gives very position's `position_id`, `inst`, `open_timestamp`, and the detailed fills/settlement records generated whenever the position gets updated. If the record is for a fill, then information like `fill_price`, `fill_qty`, and `commission` are included. If the record is for settlement, `asset_at_expiry` and `commission` are then included. 
 ```json
 {
-   "nonce":42911012,
+   "nonce":170162413,
    "positions":[
       {
-         "position_id":3,
+         "position_id":1,
          "records":[
             {
                "commission":{
                   "currency":"BTC",
                   "amount":"0.00010000"
                },
-               "fill_price":"0.00500000",
-               "trans_id":29954,
+               "fill_price":"0.00100000",
+               "trans_id":9908,
                "fill_qty":"1.00000000",
                "position":{
                   "commission":{
                      "currency":"BTC",
                      "amount":"0.00010000"
                   },
-                  "timestamp":1491682465757553,
-                  "open_price":"0.00500000",
-                  "realized_pl":"-0.00500000",
+                  "timestamp":1491685910492503,
+                  "open_price":"0.00100000",
+                  "realized_pl":"-0.00100000",
                   "qty":"1.00000000"
-               }
-            },
-            {
-               "commission":{
-                  "currency":"BTC",
-                  "amount":"0.00010000"
-               },
-               "fill_price":"0.00500000",
-               "trans_id":29980,
-               "fill_qty":"1.00000000",
-               "position":{
-                  "commission":{
-                     "currency":"BTC",
-                     "amount":"0.00020000"
-                  },
-                  "timestamp":1491682467914024,
-                  "open_price":"0.00500000",
-                  "realized_pl":"-0.01000000",
-                  "qty":"2.00000000"
                }
             },
             {
@@ -895,30 +876,30 @@ The result is like the following. The positions field gives very position's posi
                   "currency":"BTC",
                   "amount":"0.00000000"
                },
-               "asset_at_expiry":"1179.98578800",
-               "trans_id":30335,
+               "asset_at_expiry":"1180.12451000",
+               "trans_id":12123,
                "position":{
                   "commission":{
                      "currency":"BTC",
-                     "amount":"0.00020000"
+                     "amount":"0.00010000"
                   },
-                  "timestamp":1491682500525023,
-                  "open_price":"0.00500000",
-                  "realized_pl":"-0.01000000",
-                  "qty":"2.00000000"
+                  "timestamp":1491686104676754,
+                  "open_price":"0.00100000",
+                  "realized_pl":"0.00900000",
+                  "qty":"0.00000000"
                }
             }
          ],
          "inst":{
-            "expiry_time":1491682500000000,
+            "expiry_time":1491686100000000,
             "contract_size":"0.01000000",
             "option_type":"CALL",
-            "inst_id":196,
+            "inst_id":56,
             "sec_type":"BINARY_OPTION",
             "asset":"XBTCUSD",
-            "strike":"1180.50000000"
+            "strike":"1179.80000000"
          },
-         "open_timestamp":1491682465757553
+         "open_timestamp":1491685910492503
       }
    ],
    "status":[
