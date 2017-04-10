@@ -893,6 +893,7 @@ The result is like the following. The positions field gives very position's `pos
          "inst":{
             "expiry_time":1491686100000000,
             "contract_size":"0.01000000",
+            "conversion_rate": "1024.00000000",
             "option_type":"CALL",
             "inst_id":56,
             "sec_type":"BINARY_OPTION",
