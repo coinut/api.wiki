@@ -155,6 +155,14 @@ After that, whenever the orderbook changes, the server will push incremental upd
 ```
 To use the incremental update, first find an entry in the original orderbook with the same `price` field, and then replace that entry with this new update if `qty` is not 0. If `qty` is 0, the original entry needs to be deleted. If no such entry is found, insert this update into the original orderbook.
 
+Instead of keeping track of the full orderbook, we can also use aggregated ones.
+```json
+{"request":"inst_order_book","inst_id":1, "decimal_places": 2, "top_n": 10, "subscribe": true, "nonce":704114816}
+```
+* `top_n` can be any of 10, 50, 100, and 200. It indicates how many entries of the buy/sell side of the orderbook should be returned. 
+* `decimal_places` indicates how many decimal places shall be used for prices. 
+* incremental updates are also adjusted according to the `top_n` and `decimal_places`. 
+
 ### Get market trades
 #### Request
 ```json
