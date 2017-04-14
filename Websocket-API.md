@@ -150,6 +150,7 @@ After that, whenever the orderbook changes, the server will push incremental upd
   "inst_id": 1,
   "price": "750.58100000",
   "qty": "0.07000000",
+  "total_buy": "120.06412000",
   "reply": "inst_order_book_update",
   "side": "BUY",
   "trans_id": 169384
