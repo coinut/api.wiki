@@ -137,6 +137,8 @@ The server will immediately return a snapshot of the current orderbook as the fo
      { "count": 1, "price": "750.58300000", "qty": "0.01000000" } ],
   "inst_id": 1,
   "nonce": 704114816,
+  "total_buy": "67.52345000",
+  "total_sell": "0.08000000",
   "reply": "inst_order_book",
   "status": [ "OK" ]
 }
