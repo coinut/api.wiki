@@ -4,7 +4,7 @@
 * [APIs](#apis)
 
 ## Connection
-Endpoint: http://128.199.220.240:9000
+Endpoint: https://api.coinut.com
 
 ## Authentication
 Our REST APIs use HMAC-SHA256 to authenticate users. To authenticate, simply put your username and signature in the HTTP header part:
