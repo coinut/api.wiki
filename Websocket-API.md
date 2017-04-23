@@ -27,7 +27,7 @@
 ## Connection
 ### Establish a connection
 * Websocket endpoint: wss://wsapi.coinut.com
-* Protocol: ws_server
+* Protocol: beta
 * Requests per second shall not exceed 30; otherwise the connection will be closed.
 
 ### Heartbeats
