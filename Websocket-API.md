@@ -26,7 +26,7 @@
 
 ## Connection
 ### Establish a connection
-* Websocket endpoint: ws://128.199.220.240:10000/
+* Websocket endpoint: wss://wsapi.coinut.com
 * Protocol: ws_server
 * Requests per second shall not exceed 30; otherwise the connection will be closed.
 
