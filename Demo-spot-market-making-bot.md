@@ -73,6 +73,10 @@ class CoinutAPI():
 
         return order
 
+    def cancel_all_orders(self, inst_id):
+        ords = api.get_existing_orders(inst_id)
+        self.cancel_orders(inst_id, [x['order_id'] for x in ords])
+
     def balance(self):
         return self.request("user_balance")
 
@@ -86,7 +90,7 @@ def get_btce_ltcusd():
 
 
 
-api = CoinutAPI("username", "REST API Key on https://coinut.com/account/settings page")
+api = CoinutAPI("username ", "REST API Key on https://coinut.com/account/settings page")
 bal = api.balance()
 logger.info("Balance: LTC=%s, BTC=%s" % (bal['LTC'], bal['BTC']))
 
@@ -105,22 +109,22 @@ while True:
     # if the price on btc-e did not change much, we don't move either;
     # otherwise, we cancel existing orders and place two new orders
 
-    if abs(mid_price - btce_last_price) < 0.0001:
+    if abs(mid_price - btce_last_price) < 0.00001:
         continue
 
-    # cancel existing orders
-    ords = api.get_existing_orders(LTCBTC_ID)
-    api.cancel_orders(LTCBTC_ID, [x['order_id'] for x in ords])
+    # cancel all existing orders
+    logger.info("cancel all orders")
+    api.cancel_all_orders(LTCBTC_ID)
 
     mid_price = btce_last_price
     spread = mid_price * 0.02
 
-    # place a blanket of orders around the mid_price    
+    # place a blanket of orders around the mid_price
     ords = []
     for i in range(1, 10):
         bid = mid_price - i * spread / 2
         ask = mid_price + i * spread / 2
-        qty = 0.01
+        qty = 0.1
 
         logger.info("BUY  %f @ %s" % (qty, bid))
         buy_order = api.new_order(LTCBTC_ID, 'BUY', 0.1, bid)
