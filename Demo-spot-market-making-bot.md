@@ -134,5 +134,6 @@ while True:
     api.submit_new_orders(ords)
 
     time.sleep(0.5)
+    bal = api.balance()
     logger.info("Balance: LTC=%s, BTC=%s" % (bal['LTC'], bal['BTC']))
 ```
