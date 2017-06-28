@@ -107,7 +107,7 @@ while True:
         logger.info("BTC-e price %f", btce_last_price)
 
     # if the price on btc-e did not change much, we don't move either;
-    # otherwise, we cancel existing orders and place two new orders
+    # otherwise, we cancel existing orders and place new orders
 
     if abs(mid_price - btce_last_price) < 0.00001:
         continue
