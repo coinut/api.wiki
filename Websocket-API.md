@@ -178,7 +178,7 @@ Instead of keeping track of the full orderbook, we can also use aggregated ones.
 ```json
 {"request":"inst_trade", "subscribe": true, "inst_id":1,"nonce":450319518}
 ```
-* `subscirbe` is only needed if you need incremental updates.
+* `subscribe` is only needed if you need incremental updates.
 #### Response
 A snapshot will be returned immediately from the server.
 ```json
