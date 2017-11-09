@@ -35,6 +35,21 @@ You can also choose from the following three the fastest one:
 * wss://wsapi-na.coinut.com
 * wss://wsapi-eu.coinut.com
 
+#### NodeJS
+If you are using NodeJS, you can install the [websocket](https://www.npmjs.com/package/websocket) package through command `npm install websocket`, and use the following code to connect to our WebSocket server.
+```
+var W3CWebSocket = require('websocket').w3cwebsocket;
+var client = new W3CWebSocket('wss://wsapi.coinut.com', 'beta');
+```
+
+#### Python
+Using python, you can connect to our WebSocket server using the [websocket-client](https://pypi.python.org/pypi/websocket-client) package as the following
+```
+import websocket
+ws = websocket.WebSocket()
+ws.connect("wss://wsapi.coinut.com", subprotocols=["beta"])
+```
+
 ### Heartbeats
 Heartbeats can be used to maintain a connection or check the status of a connection.
 #### Request
