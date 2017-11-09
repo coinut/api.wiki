@@ -7,9 +7,9 @@
 Endpoint: https://api.coinut.com
 
 You can also choose from the following servers the fastest one. 
-Asia: https://api-as.coinut.com
-North/South America: https://api-na.coinut.com
-Europe/Middle East/Africa: https://api-eu.coinut.com
+* Asia: https://api-as.coinut.com
+* North/South America: https://api-na.coinut.com
+* Europe/Middle East/Africa: https://api-eu.coinut.com
 
 ## Authentication
 Our REST APIs use HMAC-SHA256 to authenticate users. To authenticate, simply put your username and signature in the HTTP header part:
