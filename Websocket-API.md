@@ -27,7 +27,7 @@
 ## Connection
 ### Establish a connection
 * Websocket endpoint: wss://wsapi.coinut.com
-* Protocol: beta
+* Protocol (**Important**): beta
 * Requests per second shall not exceed 30; otherwise the connection will be closed.
 
 You can also choose from the following three the fastest one:
