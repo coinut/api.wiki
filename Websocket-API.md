@@ -30,6 +30,11 @@
 * Protocol: beta
 * Requests per second shall not exceed 30; otherwise the connection will be closed.
 
+You can also choose from the following three the fastest one:
+* wss://wsapi-as.coinut.com
+* wss://wsapi-na.coinut.com
+* wss://wsapi-eu.coinut.com
+
 ### Heartbeats
 Heartbeats can be used to maintain a connection or check the status of a connection.
 #### Request
