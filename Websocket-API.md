@@ -67,6 +67,30 @@ Heartbeats can be used to maintain a connection or check the status of a connect
 }
 ```
 
+#### Sample code
+* NodeJS
+```
+var W3CWebSocket = require('websocket').w3cwebsocket;
+var client = new W3CWebSocket('wss://wsapi.coinut.com', 'beta');
+
+client.onmessage = function(e) {
+    console.log(e.data);
+};
+
+client.onopen = function () {
+    client.send('{"request":"hb","nonce":363747232}')
+}
+```
+
+* Python
+```
+import websocket
+ws = websocket.WebSocket()
+ws.connect("wss://wsapi.coinut.com", subprotocols=["beta"])
+ws.send('{"request":"hb","nonce":363747232}')
+print ws.recv()
+```
+
 ### Nonce
 Each request should contain a monotonically increasing 32-bit unsigned integer nonce. Replies for a request contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
 
