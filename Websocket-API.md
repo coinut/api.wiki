@@ -131,7 +131,7 @@ Each request should contain a monotonically increasing 32-bit unsigned integer n
    ]
 }
 ```
-* `inst_id`, the id of the instrument, will stay the same in one websocket session but may change occasionally. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies.
+* `inst_id`, the id of the instrument, will stay the same in one websocket session. You may confirm the correctness by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies.
 * `decimal_places` is the number of decimal places of the price. 
 
 ### Get realtime ticks
