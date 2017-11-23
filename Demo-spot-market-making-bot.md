@@ -59,7 +59,7 @@ class CoinutAPI():
     def submit_new_orders(self, ords):
         return self.request("new_orders", {"orders": ords})
 
-    def submit_new_order(self, inst_id, side, qty, price):
+    def submit_new_order(self, inst_id, side, qty, price = None):
         return self.request("new_order", self.new_order(inst_id, side, qty, price))
 
     def new_order(self, inst_id, side, qty, price = None):
@@ -67,14 +67,15 @@ class CoinutAPI():
             'inst_id': inst_id,
             "side": side,
             'qty': "%.8f" % qty,
-            'price': "%.8f" % price,
             'client_ord_id': random.randint(1, 4294967290)
         }
+        if price is not None:
+            order['price'] = "%.8f" % price
 
         return order
 
     def cancel_all_orders(self, inst_id):
-        ords = api.get_existing_orders(inst_id)
+        ords = self.get_existing_orders(inst_id)
         self.cancel_orders(inst_id, [x['order_id'] for x in ords])
 
     def balance(self):
@@ -83,61 +84,68 @@ class CoinutAPI():
 
 def get_btce_ltcusd():
     try:
-        res = requests.get("https://btc-e.com/api/3/ticker/ltc_btc", timeout=5)
+        # BTC-e.com is now wex.nz
+        res = requests.get("https://wex.nz/api/3/ticker/ltc_btc", timeout=5)
         return res.json()["ltc_btc"]["last"]
     except:
         return 0.0
 
-
-
-api = CoinutAPI("username ", "REST API Key on https://coinut.com/account/settings page")
-bal = api.balance()
-logger.info("Balance: LTC=%s, BTC=%s" % (bal['LTC'], bal['BTC']))
-
-LTCBTC_ID = api.get_spot_instruments('LTCBTC')['inst_id']
-logger.info("LTCBTC instrument id: %d" % LTCBTC_ID)
-
-mid_price = 0
-while True:
-    btce_last_price = get_btce_ltcusd()
-    if btce_last_price == 0.0:
-        logger.error("BTC-e price error")
-        continue
-    else:
-        logger.info("BTC-e price %f", btce_last_price)
-
-    # if the price on btc-e did not change much, we don't move either;
-    # otherwise, we cancel existing orders and place new orders
-
-    if abs(mid_price - btce_last_price) < 0.00001:
-        continue
-
-    # cancel all existing orders
-    logger.info("cancel all orders")
-    api.cancel_all_orders(LTCBTC_ID)
-
-    mid_price = btce_last_price
-    spread = mid_price * 0.02
-
-    # place a blanket of orders around the mid_price
-    ords = []
-    for i in range(1, 10):
-        bid = mid_price - i * spread / 2
-        ask = mid_price + i * spread / 2
-        qty = 0.1
-
-        logger.info("BUY  %f @ %s" % (qty, bid))
-        buy_order = api.new_order(LTCBTC_ID, 'BUY', 0.1, bid)
-        ords.append(buy_order)
-
-        logger.info("SELL %f @ %s" % (qty, ask))
-        sell_order = api.new_order(LTCBTC_ID, 'SELL', 0.1, ask)
-        ords.append(sell_order)
-
-    # submit the orders in batch mode
-    api.submit_new_orders(ords)
-
-    time.sleep(0.5)
+def market_making():
+    api = CoinutAPI("username ", "REST API Key on https://coinut.com/account/settings page")
     bal = api.balance()
     logger.info("Balance: LTC=%s, BTC=%s" % (bal['LTC'], bal['BTC']))
+    
+    LTCBTC_ID = api.get_spot_instruments('LTCBTC')['inst_id']
+    logger.info("LTCBTC instrument id: %d" % LTCBTC_ID)
+    
+    mid_price = 0.0
+    while True:
+        
+        # We use the last price from BTC-e as our estimation of the
+        # fair market price you can use other exchanges or come up
+        # with your own one.  it's good as long as you make
+        # profit. :-D
+        
+        estimated_fair_price = get_btce_ltcusd()
+        if estimated_fair_price == 0.0:
+            continue
+        else:
+            logger.info("estimated fair price %f", estimated_fair_price)
+    
+        # if the price on btc-e did not change much, we don't move either;
+        # otherwise, we cancel existing orders and place new orders
+        if abs(mid_price - estimated_fair_price) < 0.00001:
+            continue
+    
+        # cancel all existing orders
+        logger.info("cancel all orders")
+        api.cancel_all_orders(LTCBTC_ID)
+    
+        mid_price = estimated_fair_price
+        spread = mid_price * 0.02
+    
+        # generate a blanket of orders around the mid_price
+        ords = []
+        for i in range(1, 10):
+            bid = mid_price - i * spread / 2
+            ask = mid_price + i * spread / 2
+            qty = 0.1
+    
+            logger.info("BUY  %f @ %s" % (qty, bid))
+            buy_order = api.new_order(LTCBTC_ID, 'BUY', 0.1, bid)
+            ords.append(buy_order)
+    
+            logger.info("SELL %f @ %s" % (qty, ask))
+            sell_order = api.new_order(LTCBTC_ID, 'SELL', 0.1, ask)
+            ords.append(sell_order)
+    
+        # submit the generated orders in batch mode.
+        api.submit_new_orders(ords)
+    
+        time.sleep(0.5)
+        bal = api.balance()
+        logger.info("Balance: LTC=%s, BTC=%s" % (bal['LTC'], bal['BTC']))
+
+if __name__ == "__main__":
+    market_making()
 ```
