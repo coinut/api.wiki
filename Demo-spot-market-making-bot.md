@@ -1,3 +1,13 @@
+Market makers put buy limit orders and sell limit orders in the exchange at the same time. They are always ready to trade. Therefore, if a user wants to buy some Bitcoins, he/she can buy immediately from the market maker. Similarly, if he wants to sell, he can sell to the market maker immediately. 
+
+Market makers do not provide this liquidity service for free. They usually make their sell price a bit higher than their buy price. Therefore, they can make profit from the price difference, which is the so called bid (buy) / ask (sell) spread. 
+
+For example, if I am making the market for the BTC/USDT pair, and the current price is about 7500 USD per BTC. To be a market maker, I can put a buy order at 7499 and a sell order at 7501. If a user buys a BTC from me, I get 7501 USD and lose 1 BTC. Then if another user sells a BTC to me, I get 1 BTC and lose 7499 USD. At the end, my BTC amount does not change, and I get two dollars profit (7501 - 7499), i.e. the bid/ask spread. Yes, the principle as simple as this. 
+
+The following is a simple market making bot. Hope you enjoy it. 
+
+PS: Being a market maker means providing a service to facilitate others to trade and at the same time making some profit from the service. It's something that you will be proud of. 
+
 ```python
 import hmac
 import hashlib
