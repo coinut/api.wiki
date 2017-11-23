@@ -112,8 +112,8 @@ def market_making():
     while True:
         
         # We use the last price from BTC-e as our estimation of the
-        # fair market price you can use other exchanges or come up
-        # with your own one.  it's good as long as you make
+        # fair market price. You can use other exchanges or come up
+        # with your own one. It's good as long as you make
         # profit. :-D
         
         estimated_fair_price = get_btce_ltcusd()
