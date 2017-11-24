@@ -92,7 +92,7 @@ class CoinutAPI():
         return self.request("user_balance")
 
 
-def get_btce_ltcusd():
+def get_btce_ltcbtc():
     try:
         # BTC-e.com is now wex.nz
         res = requests.get("https://wex.nz/api/3/ticker/ltc_btc", timeout=5)
@@ -116,7 +116,7 @@ def market_making():
         # with your own one. It's good as long as you make
         # profit. :-D
         
-        estimated_fair_price = get_btce_ltcusd()
+        estimated_fair_price = get_btce_ltcbtc()
         if estimated_fair_price == 0.0:
             continue
         else:
