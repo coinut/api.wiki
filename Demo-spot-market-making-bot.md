@@ -101,7 +101,7 @@ def get_btce_ltcbtc():
         return 0.0
 
 def market_making():
-    api = CoinutAPI("username ", "REST API Key on https://coinut.com/account/settings page")
+    api = CoinutAPI("username", "REST API Key on https://coinut.com/account/settings page")
     bal = api.balance()
     logger.info("Balance: LTC=%s, BTC=%s" % (bal['LTC'], bal['BTC']))
     
