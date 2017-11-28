@@ -21,7 +21,7 @@ Your API key can be found on the Settings page, and you should never disclose it
 ```
 HMAC-SHA256('b45e65ff-d4c4-433c-b032-093423b1aaa4', '{"nonce":3062542,"request":"user_balance"}') = 'd1893b047c4f2f39a229eff4342c1a5c3717cddea01fdfd996199a9bb95f58ea'
 ```
-For Python2.7 or Python 3, you can use the following sample code to obtain the signature.
+For Python2.7 or Python 3, you can use the following sample code to obtain the above signature.
 ```
 import hmac
 import hashlib
