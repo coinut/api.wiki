@@ -49,6 +49,8 @@ import websocket
 ws = websocket.WebSocket()
 ws.connect("wss://wsapi.coinut.com", subprotocols=["beta"])
 ```
+If your library does not support the subprotocols parameter, you can add the header "Sec-WebSocket-Protocol: beta" to the HTTP request to choose the beta subprotocol.
+
 
 ### Heartbeats
 Heartbeats can be used to maintain a connection or check the status of a connection.
@@ -90,7 +92,6 @@ ws.connect("wss://wsapi.coinut.com", subprotocols=["beta"])
 ws.send('{"request":"hb","nonce":363747232}')
 print ws.recv()
 ```
-If your library does not support the subprotocols parameter, you can add the header "Sec-WebSocket-Protocol: beta" to the HTTP request to choose the beta subprotocol.
 
 ### Nonce
 Each request should contain a monotonically increasing 32-bit unsigned integer nonce. Replies for a request contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
