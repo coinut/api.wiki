@@ -588,6 +588,8 @@ If successful, the result is similar to following
   {
     "nonce": 547201672,
     "reply": "cancel_order",
+    "order_id": 1,
+    "client_ord_id": 13556,
     "status": [
       "OK"
     ]
@@ -602,11 +604,13 @@ If successful, the result is similar to following
    "entries":[
       {
          "inst_id":1,
-         "order_id":332
+         "order_id":332,
+         "client_ord_id": 13557
       },
       {
          "inst_id":1,
-         "order_id":329
+         "order_id":329,
+         "client_ord_id": 13558
       }
    ],
    "nonce":547201672
@@ -626,12 +630,14 @@ If successful, the result is similar to following
     {
       "order_id": 329,
       "status": "OK",
-      "inst_id": 1
+      "inst_id": 1,
+      "client_ord_id": 13561
     },
     {
       "order_id": 332,
       "status": "OK",
-      "inst_id": 1
+      "inst_id": 1,
+      "client_ord_id": 13562
     }
   ],
   "trans_id": 15166063
