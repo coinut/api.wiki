@@ -604,13 +604,11 @@ If successful, the result is similar to following
    "entries":[
       {
          "inst_id":1,
-         "order_id":332,
-         "client_ord_id": 13557
+         "order_id":332      
       },
       {
          "inst_id":1,
-         "order_id":329,
-         "client_ord_id": 13558
+         "order_id":329
       }
    ],
    "nonce":547201672
