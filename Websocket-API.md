@@ -94,7 +94,7 @@ print ws.recv()
 ```
 
 ### Nonce
-Each request should contain a 32-bit unsigned integer nonce. 0 < nonce < 4294967200. Replies for a request contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
+Each request should contain a 32-bit unsigned integer nonce, which cannot repeat in one session. 0 < nonce < 4294967200. Replies for a request contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
 
 ## Spot Trading
 
