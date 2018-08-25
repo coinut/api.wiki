@@ -27,7 +27,6 @@
 ## Connection
 ### Establish a connection
 * Websocket endpoint: wss://wsapi.coinut.com
-* Protocol (**Important**): beta
 * Requests per second shall not exceed 30; otherwise the connection will be closed.
 
 You can also choose from the following three the fastest one:
@@ -39,7 +38,7 @@ You can also choose from the following three the fastest one:
 If you are using NodeJS, you can install the [websocket](https://www.npmjs.com/package/websocket) package through the command `npm install websocket`, and use the following code to connect to our WebSocket server.
 ```
 var W3CWebSocket = require('websocket').w3cwebsocket;
-var client = new W3CWebSocket('wss://wsapi.coinut.com', 'beta');
+var client = new W3CWebSocket('wss://wsapi.coinut.com');
 ```
 
 #### Python
