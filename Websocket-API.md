@@ -46,7 +46,7 @@ Using python, you can connect to our WebSocket server using the [websocket-clien
 ```
 import websocket
 ws = websocket.WebSocket()
-ws.connect("wss://wsapi.coinut.com", subprotocols=["beta"])
+ws.connect("wss://wsapi.coinut.com")
 ```
 If your library does not support the subprotocols parameter, you can add the header "Sec-WebSocket-Protocol: beta" to the HTTP request to choose the beta subprotocol.
 
@@ -72,7 +72,7 @@ Heartbeats can be used to maintain a connection or check the status of a connect
 * NodeJS
 ```
 var W3CWebSocket = require('websocket').w3cwebsocket;
-var client = new W3CWebSocket('wss://wsapi.coinut.com', 'beta');
+var client = new W3CWebSocket('wss://wsapi.coinut.com');
 
 client.onmessage = function(e) {
     console.log(e.data);
@@ -87,7 +87,7 @@ client.onopen = function () {
 ```
 import websocket
 ws = websocket.WebSocket()
-ws.connect("wss://wsapi.coinut.com", subprotocols=["beta"])
+ws.connect("wss://wsapi.coinut.com")
 ws.send('{"request":"hb","nonce":363747232}')
 print ws.recv()
 ```
