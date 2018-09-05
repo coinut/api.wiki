@@ -645,7 +645,7 @@ If successful, the result is similar to following
 ### Get your history trades
 #### Request
 ```json
-{"request":"trade_history","inst_id":1,"start":1,"limit":2,"nonce":326181726}
+{"request":"trade_history","inst_id":1,"start":1,"limit":2,"nonce":326181}
 ```
 * start and limit are for pagination and are optional. The default value for `start` is `0`, and `limit` `100`.
 #### Reply
