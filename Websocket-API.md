@@ -543,7 +543,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
 #### Response
 ```json
 {
-    "nonce": 23736,
+    "nonce": 1234,
     "reply": "user_open_orders",
     "status": [
         "OK"
