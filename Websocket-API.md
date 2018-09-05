@@ -618,7 +618,7 @@ If successful, the result is similar to following
 #### Response
 ```json
 {
-  "nonce": 8940659,
+  "nonce": 547201,
   "reply": "cancel_orders",
   "status": [
     "OK"
