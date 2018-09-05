@@ -55,12 +55,12 @@ If your library does not support the subprotocols parameter, you can add the hea
 Heartbeats can be used to maintain a connection or check the status of a connection.
 #### Request
 ```json
-{"request":"hb","nonce":363747232}
+{"request":"hb","nonce":3637472}
 ```
 #### Reply
 ```json
 {
-   "nonce":363747232,
+   "nonce":3637472,
    "reply":"hb",
    "status":[
       "OK"
@@ -79,7 +79,7 @@ client.onmessage = function(e) {
 };
 
 client.onopen = function () {
-    client.send('{"request":"hb","nonce":363747232}')
+    client.send('{"request":"hb","nonce":3637}')
 }
 ```
 
@@ -88,7 +88,7 @@ client.onopen = function () {
 import websocket
 ws = websocket.WebSocket()
 ws.connect("wss://wsapi.coinut.com")
-ws.send('{"request":"hb","nonce":363747232}')
+ws.send('{"request":"hb","nonce":3637}')
 print ws.recv()
 ```
 
@@ -100,7 +100,7 @@ Each request should contain a 32-bit unsigned integer nonce, which cannot repeat
 ### Get spot trading instruments
 #### Request
 ```json
-{"request": "inst_list", "sec_type": "SPOT", "nonce": 391166762}
+{"request": "inst_list", "sec_type": "SPOT", "nonce": 39116}
 ```
 
 #### Response
@@ -124,7 +124,7 @@ Each request should contain a 32-bit unsigned integer nonce, which cannot repeat
          }
       ]
    },
-   "nonce":391166762,
+   "nonce":39116,
    "reply":"inst_list",
    "status":[
       "OK"
@@ -137,7 +137,7 @@ Each request should contain a 32-bit unsigned integer nonce, which cannot repeat
 ### Get realtime ticks
 #### Request
 ```json
-{"request":"inst_tick","inst_id":1, "subscribe": true, "nonce":615146544}
+{"request":"inst_tick","inst_id":1, "subscribe": true, "nonce":61514}
 ```
 * `subscribe` is only needed when you need updates when new ticks are generated; otherwise, don't set it.
 * once you start to subscribe the ticks for one instrument, use this request with `subscribe` set as `false` to unsubscribe.
@@ -163,7 +163,7 @@ Each request should contain a 32-bit unsigned integer nonce, which cannot repeat
 ### Get orderbooks in realtime
 #### Request
 ```json
-{"request":"inst_order_book","inst_id":1, "subscribe": true, "nonce":704114816}
+{"request":"inst_order_book","inst_id":1, "subscribe": true, "nonce":704114}
 ```
 * `inst_id` is required
 * `subscribe` is optional. It's needed only if you need incremental updates.
@@ -181,7 +181,7 @@ The server will immediately return a snapshot of the current orderbook as the fo
      { "count": 1, "price": "750.58200000", "qty": "0.01000000" },
      { "count": 1, "price": "750.58300000", "qty": "0.01000000" } ],
   "inst_id": 1,
-  "nonce": 704114816,
+  "nonce": 704114,
   "total_buy": "67.52345000",
   "total_sell": "0.08000000",
   "reply": "inst_order_book",
@@ -211,7 +211,7 @@ Instead of keeping track of the full orderbook, we can also use aggregated ones.
    "decimal_places":2,
    "top_n":10,
    "subscribe":true,
-   "nonce":704114816
+   "nonce":704114
 }
 ```
 * `top_n` can be any of 10, 50, 100, and 200. It indicates how many entries of the buy/sell side of the orderbook should be returned. 
@@ -221,14 +221,14 @@ Instead of keeping track of the full orderbook, we can also use aggregated ones.
 ### Get market trades
 #### Request
 ```json
-{"request":"inst_trade", "subscribe": true, "inst_id":1,"nonce":450319518}
+{"request":"inst_trade", "subscribe": true, "inst_id":1,"nonce":450319}
 ```
 * `subscribe` is only needed if you need incremental updates.
 #### Response
 A snapshot will be returned immediately from the server.
 ```json
 {
-  "nonce": 450319518,
+  "nonce": 450319,
   "reply": "inst_trade",
   "status": [
     "OK"
@@ -282,7 +282,7 @@ And updates will come after that (Some updates may come before the snapshot. You
    "request":"login",
    "username":"test",
    "password":"Abcdefg12345",
-   "nonce":829055385
+   "nonce":829055
 }
 ```
 If you enabled two-factor authentication for your account, you will need to proivde an OTP field as well like the following:
@@ -292,7 +292,7 @@ If you enabled two-factor authentication for your account, you will need to proi
    "username":"test",
    "password":"Abcdefg12345",
    "otp": "545848",
-   "nonce":829055385
+   "nonce":829055
 }
 ```
 
@@ -304,7 +304,7 @@ If you enabled two-factor authentication for your account, you will need to proi
    "email":"tester@test.com",
    "failed_times":0,
    "lang":"en_US",
-   "nonce":829055385,
+   "nonce":829055,
    "otp_enabled":false,
    "products_enabled":[
       "SPOT",
@@ -328,7 +328,7 @@ The `session_id` field can be used to login again if your connection dropped and
    "request":"login",
    "username":"test",
    "session_id":"f8833081-af69-4266-904d-eea088cdcc52",
-   "nonce":829055385
+   "nonce":829055
 }
 ```
 
@@ -336,14 +336,14 @@ The `session_id` field can be used to login again if your connection dropped and
 #### Request
 ```json
 {
-  "nonce": 3062542,
+  "nonce": 306254,
   "request": "user_balance"
 }
 ```
 #### Reply
 ```json
 {
-  "nonce": 3062542,
+  "nonce": 306254,
   "status": [
     "OK"
   ],
@@ -367,7 +367,7 @@ The `session_id` field can be used to login again if your connection dropped and
 ```json
 {
    "request":"new_order",
-   "nonce": 956475204,
+   "nonce": 956475,
    "inst_id":1,
    "price":"750.581",
    "qty":"0.01",
@@ -387,7 +387,7 @@ There are three kinds of responses: accepted, filled, and rejected.
 If an order cannot be fully filled immediately but may be able to be filled later, the order will be inserted into the exchange's orderbook, and a reply with `order_accepted` will be returned to the user. This only applies to a limit order. A market order will never receive an `order_accepted` reply.
 ```json
    {
-      "nonce":956475204,
+      "nonce":956475,
       "status":[
          "OK"
       ],
@@ -412,7 +412,7 @@ If an order is partially or fully filled, `order_filled` replies will be returne
     },
     "fill_price": "799.00000000",
     "fill_qty": "0.01000000",
-    "nonce": 9753459,
+    "nonce": 956475,
     "order": {
       "client_ord_id": 12345,
       "inst_id": 2,
@@ -448,7 +448,7 @@ INVALID_CLIENT_ORD_ID
 The format of `order_reject` replies is as the following.
 ```json
 {
-    "nonce": 275825966,
+    "nonce": 275825,
     "status": [
         "OK"
     ],
@@ -474,7 +474,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
 ```json
 {
    "request":"new_orders",
-   "nonce":621701555,
+   "nonce":621701,
    "orders":[
       {
          "inst_id":1,
@@ -498,7 +498,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
 ```json
 [
   {
-    "nonce": 621701555,
+    "nonce": 621701,
     "status": [
       "OK"
     ],
@@ -514,7 +514,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
     "trans_id": 15155495
   },
   {
-    "nonce": 621701555,
+    "nonce": 621701,
     "status": [
       "OK"
     ],
@@ -543,7 +543,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
 #### Response
 ```json
 {
-    "nonce": 237368387,
+    "nonce": 23736,
     "reply": "user_open_orders",
     "status": [
         "OK"
@@ -577,7 +577,7 @@ Accepted orders will also become part of the user's open orders. Therefore, to i
 ### Cancel an order
 #### Request
 ```json
-{"request":"cancel_order","inst_id":1,"order_id":39,"nonce":547201672}
+{"request":"cancel_order","inst_id":1,"order_id":39,"nonce":547201}
 ```
 * `inst_id` and `order_id` are all required.
 
@@ -585,7 +585,7 @@ Accepted orders will also become part of the user's open orders. Therefore, to i
 If successful, the result is similar to following
 ```json
   {
-    "nonce": 547201672,
+    "nonce": 547201,
     "reply": "cancel_order",
     "order_id": 1,
     "client_ord_id": 13556,
@@ -610,7 +610,7 @@ If successful, the result is similar to following
          "order_id":329
       }
    ],
-   "nonce":547201672
+   "nonce":547201
 }
 ```
 * The maximum number of orders can be canceled in one request is `1000`.
@@ -651,7 +651,7 @@ If successful, the result is similar to following
 #### Reply
 ```json
 {
-  "nonce": 326181726,
+  "nonce": 326181,
   "reply": "trade_history",
   "status": [
     "OK"
@@ -710,7 +710,7 @@ Derivative trading uses all APIs for [spot trading](#spot-trading). Besides thos
 The Bitcoin price used for settling the derivatives is indicated by `XBTCUSD`. It's an aggregation of major Bitcoin exchanges's prices.
 #### Request
 ```json
-{"request":"index_tick","asset":"XBTCUSD", "subscrube": true, "nonce":943640764}
+{"request":"index_tick","asset":"XBTCUSD", "subscrube": true, "nonce":943640}
 ```
 * To obtain the tick once instead of subscribing, remove the `subscribe` field.
 * To unsubscribe, use this request with `subscribe` set as `false`.
@@ -728,13 +728,13 @@ If subscribed, ticks like this will be streamed to the client continuously.
 ### Get derivative instruments
 #### Request
 ```json
-{"nonce": 426281459, "sec_type": "FUTURE", "request": "inst_list"}
+{"nonce": 4262814, "sec_type": "FUTURE", "request": "inst_list"}
 ```
 * `sec_type` can be `FUTURE`, `OPTION`, or `BINARY_OPTION`.
 #### Reply
 ```json
 {
-   "nonce":426281459,
+   "nonce":4262814,
    "reply":"inst_list",
    "FUTURE":{
       "XBTCUSD":{
@@ -762,7 +762,7 @@ where `1491696000000000` is the expiry time, `1.00000000` contract size, and `13
 If the request's `sec_type` is option, a reply like the following will be returned.
 ```json
 {
-   "nonce":570339372,
+   "nonce":57033,
    "reply":"inst_list",
    "status":[
       "OK"
@@ -819,7 +819,7 @@ To get an option chain, the following request can be used:
    "asset":"XBTCUSD",
    "expiry_time":1481889600000000,
    "subscribe":true,
-   "nonce":779772099
+   "nonce":7797720
 }
 ```
 * `sec_type` can be "BINARY_OPTION" or "OPTION".
@@ -832,7 +832,7 @@ First, a snapshot will be sent to the client:
     "OK"
   ],
   "expiry_time": 1481889600000000,
-  "nonce": 779772099,
+  "nonce": 7797720,
   "reply": "option_chain",
   "sec_type": "BINARY_OPTION",
   "asset": "XBTCUSD",
@@ -906,7 +906,7 @@ After that, incremental updates will be sent as the following:
    "sec_type":"BINARY_OPTION",
    "start":0,
    "limit":100,
-   "nonce":907741043
+   "nonce":907741
 }
 ```
 
@@ -914,7 +914,7 @@ After that, incremental updates will be sent as the following:
 The result is like the following. The positions field gives very position's `position_id`, `inst`, `open_timestamp`, and the detailed fills/settlement records generated whenever the position gets updated. If the record is for a fill, then information like `fill_price`, `fill_qty`, and `commission` are included. If the record is for settlement, `asset_at_expiry` and `commission` are then included. 
 ```json
 {
-   "nonce":170162413,
+   "nonce":907741,
    "positions":[
       {
          "position_id":1,
@@ -983,14 +983,14 @@ The result is like the following. The positions field gives very position's `pos
 ```json
 {
    "request":"user_open_orders",
-   "nonce":314395326,
+   "nonce":3143953,
    "sec_type":"BINARY_OPTION"
 }
 ```
 #### Reply
 ```json
 {
-    "nonce": 314395326,
+    "nonce": 3143953,
     "reply": "user_open_orders",
     "status": [
         "OK"
@@ -1025,7 +1025,7 @@ The result is like the following. The positions field gives very position's `pos
 #### Request
 Positions of an instrument can be retrieved through the following request
 ```json
-{"request": "user_open_positions", "inst_id": 65971, "nonce": 590172445}
+{"request": "user_open_positions", "inst_id": 65971, "nonce": 590172}
 ```
 where `inst_id` can be replaced by other instrument properties to form a more general query. Those properties can be: `sec_type`, `asset`, `expiry_time`, `strike`, `contract_size`, and `option_type`.
 
@@ -1036,7 +1036,7 @@ For example, to query the user's option positions instead of future/binary optio
 #### Reply
 ```json
 {
-   "nonce":590172445,
+   "nonce":590172,
    "positions":[
       {
          "position_id":1,
@@ -1063,7 +1063,7 @@ Whenever a position is created/changed/exercised, a `user_position_update` messa
 ##### Position created/quantity changed
 ```json
 {
-    "nonce": 590172445,
+    "nonce": 5901724,
     "position": [
         {
             "position_id": 1,
@@ -1083,7 +1083,7 @@ Whenever a position is created/changed/exercised, a `user_position_update` messa
 ##### Position exercised
 ```json
 {
-    "nonce": 590172445,
+    "nonce": 5901724,
     "position": [
         {
             "position_id": 1,
