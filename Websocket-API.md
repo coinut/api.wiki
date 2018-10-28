@@ -444,6 +444,7 @@ INVALID_QUANTITY
 NOT_ENOUGH_BALANCE
 NOT_ENOUGH_LIQUIDTY
 INVALID_CLIENT_ORD_ID
+TRADE_DISABLED
 ```
 The format of `order_reject` replies is as the following.
 ```json
