@@ -695,4 +695,4 @@ If successful, the result is similar to following
   ]
 }
 ```
-`order_filled` messages should be incorporated as incremental updates of history trades.
+`order_filled` messages can be used as incremental updates of history trades.
