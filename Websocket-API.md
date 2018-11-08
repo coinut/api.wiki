@@ -35,7 +35,7 @@ var client = new W3CWebSocket('wss://wsapi.coinut.com');
 ```
 
 #### Python
-Using python, you can connect to our WebSocket server using the [websocket-client](https://pypi.python.org/pypi/websocket-client, use `pip install websocket-client` to install the newest version. Older version may give you a `SSLV3_ALERT_HANDSHAKE_FAILURE ` error) package as the following
+Using python, you can connect to our WebSocket server using the [websocket-client](https://pypi.python.org/pypi/websocket-client) package like the following. Please use `pip install websocket-client` or git to install the newest version. Older version may give you a `SSLV3_ALERT_HANDSHAKE_FAILURE ` error.
 ```
 import websocket
 ws = websocket.WebSocket()
