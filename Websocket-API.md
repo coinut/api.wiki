@@ -41,8 +41,6 @@ import websocket
 ws = websocket.WebSocket()
 ws.connect("wss://wsapi.coinut.com")
 ```
-If your library does not support the subprotocols parameter, you can add the header "Sec-WebSocket-Protocol: beta" to the HTTP request to choose the beta subprotocol.
-
 
 ### Heartbeats
 Heartbeats can be used to maintain a connection or check the status of a connection.
