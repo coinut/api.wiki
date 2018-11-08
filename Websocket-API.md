@@ -139,7 +139,6 @@ Each request should contain a 32-bit unsigned integer nonce, which cannot repeat
   "inst_id": 1,
   "last": "752.00000000",
   "lowest_sell": "752.00000000",
-  "open_interest": "0.00000000",
   "reply": "inst_tick",
   "timestamp": 1481355058109705,
   "trans_id": 170064,
@@ -147,7 +146,6 @@ Each request should contain a 32-bit unsigned integer nonce, which cannot repeat
   "volume24": "56.07650000"
 }
 ```
-* For spot instruments, `open_interest` is always 0 and should be ignored.
 * `volume` is the total volume since the launch of the exchange
 * `volume24` gives the trading volume of the last 24 hours
 
