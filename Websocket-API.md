@@ -3,11 +3,12 @@
     * [Establish a connection](#establish-a-connection)
     * [Heartbeats](#heartbeats)
     * [Nonce](#nonce)
-* [Spot Trading](#spot-trading)
+* [Public APIs](#public-apis)
     * [Get spot trading instruments](#get-spot-trading-instruments)
     * [Get realtime ticks](#get-realtime-ticks)
     * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
     * [Get market trades](#get-market-trades)
+* [Private APIs](#private-apis)
     * [Authentication](#authentication)
     * [Get account balance](#get-account-balance)
     * [Submit an order](#submit-an-order)
@@ -86,7 +87,7 @@ print ws.recv()
 ### Nonce
 Each request should contain a 32-bit unsigned integer nonce, which cannot repeat in one session, and should be within the range of [1, 16777215]. Replies for a request contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
 
-## Spot Trading
+## Public APIs
 
 ### Get spot trading instruments
 #### Request
@@ -264,6 +265,7 @@ And updates will come after that (Some updates may come before the snapshot. You
   "trans_id": 169478
 }
 ```
+## Private APIs
 ### Authentication
 #### Request
 ```json
