@@ -267,9 +267,9 @@ And updates will come after that (Some updates may come before the snapshot. You
 }
 ```
 ## Private APIs
-### Login with username and password
-There are two authentication methods. One is through username, and password; the other is through your API key. 
+There are two login methods. One is through username and password; the other is through the API key. 
 
+### Login with username and password
 #### Request
 ```json
 {
