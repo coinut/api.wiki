@@ -327,7 +327,7 @@ The `session_id` field can be used to login again if your connection dropped and
 ```
 
 ### Login with API key
-To login through API key, concatenate your username, current unix timestamp, and request nonce into a message as the following, and then caclculate the HMAC-SHA256 digest
+This method does not need to reveal your password and also avoid two-factor authentication. To login through the API key, simply concatenate your username, the current unix timestamp, and request nonce into a message as the following, and then calculate the HMAC-SHA256 digest as the following. You should make sure our computer's clock is reasonably correct.
 ```
 HMAC-SHA256(YOUR_API_KEY, username|timestamp|nonce)
 ```
