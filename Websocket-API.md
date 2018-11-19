@@ -9,7 +9,8 @@
     * [Get orderbooks in realtime](#get-orderbooks-in-realtime)
     * [Get market trades](#get-market-trades)
 * [Private APIs](#private-apis)
-    * [Authentication](#authentication)
+    * [Login with username and password](#login-with-username-and-password)
+    * [Login with API key](#login-with-api-key)
     * [Get account balance](#get-account-balance)
     * [Submit an order](#submit-an-order)
     * [Submit orders in batch mode](#submit-orders-in-batch-mode)
@@ -266,7 +267,9 @@ And updates will come after that (Some updates may come before the snapshot. You
 }
 ```
 ## Private APIs
-### Authentication
+### Login with username and password
+There are two authentication methods. One is through username, and password; the other is through your API key. 
+
 #### Request
 ```json
 {
@@ -320,6 +323,35 @@ The `session_id` field can be used to login again if your connection dropped and
    "username":"test",
    "session_id":"f8833081-af69-4266-904d-eea088cdcc52",
    "nonce":829055
+}
+```
+
+### Login with API key
+To login through API key, concatenate your username, current unix timestamp, and request nonce into a message as the following, and then caclculate the HMAC-SHA256 digest
+```
+HMAC-SHA256(YOUR_API_KEY, username|timestamp|nonce)
+```
+For example, if the username = "test", timestamp = 1542603878, and nonce = 67130554, concatenate them as the following:
+```
+test|1542603878|67130554
+```
+Then calculate the HMAC-SHA256 digest (suppose the API key is "ec9dd76b-71da-4ab9-bb65-1a19d1184b84", you can find yours on [Settings](https://coinut.com/account/settings))  
+
+```HMAC-SHA256("ec9dd76b-71da-4ab9-bb65-1a19d1184b84", "test|1542603878|67130554")```
+
+which should give you the following result:
+
+```208ade71dc150118feebef664e2262358079d3b445971dedf0eb1d6de3cc2e04```
+
+And then make a login request immediately. Make sure the timestamp, nonce, and username in the login request are the same as those for computing the HMAC-SHA256 value. For this example, the login request should be:
+ 
+```
+{
+  "request": "login",
+  "username": "test",
+  "nonce": 67130554,
+  "hmac_sha256": "208ade71dc150118feebef664e2262358079d3b445971dedf0eb1d6de3cc2e04",
+  "timestamp": 1542603878
 }
 ```
 
