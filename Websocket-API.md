@@ -401,7 +401,7 @@ And then make a login request immediately. Make sure the timestamp, nonce, and u
 * `inst_id` is the id of the instrument returned by the `inst_list` API.
 * `price` is the price for a limit order. Market orders do not need this field.
 * `qty` is the quantity you that want to buy or sell.
-* `client_ord_id` is an arbitrary unsigned 32-bit integer that is used by the client to identify the order
+* `client_ord_id` can be any integer within the range of [1, 16777215]. It can be used by the client to identify the order
 * side BUY/SELL
 
 #### Response
