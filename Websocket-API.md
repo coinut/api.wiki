@@ -394,7 +394,7 @@ And then make a login request immediately. Make sure the timestamp, nonce, and u
    "inst_id":1,
    "price":"750.581",
    "qty":"0.01",
-   "client_ord_id":50001345,
+   "client_ord_id":1345,
    "side":"SELL"
 }
 ```
@@ -418,7 +418,7 @@ If an order cannot be fully filled immediately but may be able to be filled late
       "open_qty": "0.01",
       "inst_id":1,
       "qty":"0.01",
-      "client_ord_id": 50001345,
+      "client_ord_id": 1345,
       "order_price":"750.581",
       "reply":"order_accepted",
       "side":"SELL",
@@ -504,7 +504,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
          "inst_id":1,
          "price":"750.581",
          "qty":"0.01",
-         "client_ord_id":50001345,
+         "client_ord_id":1345,
          "side":"SELL"
       },
       {
@@ -530,7 +530,7 @@ Liquidity providers may need to submit multiple orders at once. This API enables
     "open_qty": "0.01000000",
     "price": "750.58100000",
     "inst_id": 1,
-    "client_ord_id": 50001345,
+    "client_ord_id": 1345,
     "timestamp": 1490713990542441,
     "reply": "order_accepted",
     "qty": "0.01000000",
