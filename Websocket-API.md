@@ -124,7 +124,7 @@ Each request of a websocket connection should contain a unique within the range 
    ]
 }
 ```
-* `inst_id`, the id of the instrument, will stay the same in one websocket session. You may confirm the instrument you need by checking the trading pair name like `LTCBTC` or the `base` and `quote` currencies.
+* `inst_id`, the id of the instrument, will not change over time. 
 * `decimal_places` is the number of decimal places of the price. 
 
 ### Get realtime ticks
@@ -132,8 +132,8 @@ Each request of a websocket connection should contain a unique within the range 
 ```json
 {"request":"inst_tick","inst_id":1, "subscribe": true, "nonce":61514}
 ```
-* `subscribe` is only needed when you need updates when new ticks are generated; otherwise, don't set it.
-* once you start to subscribe the ticks for one instrument, use this request with `subscribe` set as `false` to unsubscribe.
+* `subscribe` is only needed when you need updates of new ticks.
+* once you start to subscribe the ticks for one instrument, use this request with `"subscribe": "false"` to unsubscribe.
 #### Reply
 ```json
 {
