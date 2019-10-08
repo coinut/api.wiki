@@ -24,7 +24,7 @@
 * Websocket endpoint: wss://wsapi.coinut.com
 * Requests per second shall not exceed 30; otherwise the connection will be closed.
 
-You can also choose from the following three the fastest one:
+You can also choose from the following two the fastest one:
 * wss://wsapi-as.coinut.com
 * wss://wsapi-na.coinut.com
 
