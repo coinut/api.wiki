@@ -27,7 +27,6 @@
 You can also choose from the following three the fastest one:
 * wss://wsapi-as.coinut.com
 * wss://wsapi-na.coinut.com
-* wss://wsapi-eu.coinut.com
 
 #### NodeJS
 If you are using NodeJS, you can install the [websocket](https://www.npmjs.com/package/websocket) package through the command `npm install websocket`, and use the following code to connect to our WebSocket server.
