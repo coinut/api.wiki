@@ -679,7 +679,6 @@ If successful, the result is similar to following
   "status": [
     "OK"
   ],
-  "total_number": 261,
   "trades": [
     {
       "commission": {
