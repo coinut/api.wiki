@@ -6,8 +6,6 @@ For example, if I am making the market for the BTC/USDT pair, and the current pr
 
 The following is a simple market making bot. Hope you enjoy it. 
 
-PS: Being a market maker means providing a service to facilitate others to trade and at the same time making some profit from the service. It's something that you will be proud of. 
-
 ```python
 import hmac
 import hashlib
