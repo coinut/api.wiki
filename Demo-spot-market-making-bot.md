@@ -37,7 +37,7 @@ class CoinutAPI():
         url = 'https://api.coinut.com'
         headers = {}
         content["request"] = api
-        content["nonce"] = random.randint(1, 1000000000)
+        content["nonce"] = random.randint(1, 100000)
         content = json.dumps(content)
         logger.debug(content.strip())
 
