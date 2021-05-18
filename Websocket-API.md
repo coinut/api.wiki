@@ -81,11 +81,11 @@ import websocket
 ws = websocket.WebSocket()
 ws.connect("wss://wsapi.coinut.com")
 ws.send('{"request":"hb","nonce":3637}')
-print ws.recv()
+print(ws.recv())
 ```
 
 ### Nonce
-Each request of a websocket connection should contain a unique within the range of [1, 16777215]. Replies for a request will contain the request's nonce. Therefore, nonce can be used to track the replies for a particular request. 
+Each request should include a unique nonce within the range of [1, 16777215], which will be then included in the replies for that request. Therefore, nonce can be used to track the replies for a particular request. 
 
 ## Public APIs
 
