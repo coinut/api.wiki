@@ -1,16 +1,12 @@
 ## REST API
-* [Connection](#connection)
-* [Authentication](#authentication)
-* [APIs](#apis)
-
-## Connection
+### Connection
 Endpoint: https://api.coinut.com
 
 You can also choose from the following servers the fastest one. 
 * Asia: https://api-as.coinut.com
 * North/South America: https://api-na.coinut.com
 
-## Authentication
+### Authentication
 Our REST APIs use HMAC-SHA256 to authenticate users. To authenticate, simply put your username and signature in the HTTP header part:
 ```
 X-USER: <your username> 
@@ -29,7 +25,6 @@ signature = hmac.new(key='b45e65ff-d4c4-433c-b032-093423b1aaa4'.encode('utf-8'),
 
 The payloads for APIs that require authentication are JSON dictionaries. For your security, you should put a nonce field in the dictionary with a monotonically increasing integer value to avoid a replay attack. 
 
-## APIs
 Our REST APIs and Websocket APIs are mostly the same. The difference is that our REST APIs do not support incremental updates. Therefore, all `subscribe` fields in the Websocket APIs have no effect. If If you need incremental updates, please use the following Websocket APIs. 
 
 ## Websocket API
