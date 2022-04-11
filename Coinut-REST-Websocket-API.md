@@ -25,7 +25,7 @@ signature = hmac.new(key='b45e65ff-d4c4-433c-b032-093423b1aaa4'.encode('utf-8'),
 
 The payloads for APIs that require authentication are JSON dictionaries. For your security, you should put a nonce field in the dictionary with a monotonically increasing integer value to avoid a replay attack. 
 
-Our REST APIs and Websocket APIs are mostly the same. The difference is that our REST APIs do not support incremental updates. Therefore, all `subscribe` fields in the Websocket APIs have no effect. If If you need incremental updates, please use the following Websocket APIs. 
+Our REST APIs and Websocket APIs are mostly the same. The documentation for Websocket APIs below also applies to REST APIs. However, due to the HTTP connection constraints of REST APIs, incremental updates are not supported. Therefore, all `subscribe` fields in the Websocket APIs have no effect on REST APIs. If you need incremental updates, please use Websocket instead. 
 
 ## Websocket API
 * [Connection](#connection)
