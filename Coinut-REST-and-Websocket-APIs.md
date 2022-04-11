@@ -49,10 +49,6 @@ Our REST APIs and Websocket APIs are mostly the same. The documentation for Webs
 * Websocket endpoint: wss://wsapi.coinut.com
 * Requests per second shall not exceed 30; otherwise the connection will be closed.
 
-You can also choose from the following two the fastest one:
-* wss://wsapi-as.coinut.com
-* wss://wsapi-na.coinut.com
-
 #### NodeJS
 If you are using NodeJS, you can install the [websocket](https://www.npmjs.com/package/websocket) package through the command `npm install websocket`, and use the following code to connect to our WebSocket server.
 ```
