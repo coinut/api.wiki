@@ -1,8 +1,8 @@
 # REST API
-### Connection
+## Connection
 Endpoint: https://api.coinut.com
 
-### Authentication
+## Authentication
 Our REST APIs use HMAC-SHA256 to authenticate users. To authenticate, simply put your username and signature in the HTTP header part:
 ```
 X-USER: <your username> 
