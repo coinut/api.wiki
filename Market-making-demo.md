@@ -1,4 +1,4 @@
-Market makers put buy/sell limit orders in the exchange at the same time to facilitate continuous trading of other users. Because of that, when a user wants to buy Bitcoins, he can buy immediately from the market maker. Similarly, if he wants to sell, he can sell to the market maker. 
+Market makers put buy/sell limit orders in the exchange at the same time to facilitate continuous trading. Because of them, when a user wants to buy Bitcoins, he can buy immediately from the market maker. Similarly, if he wants to sell, he can sell to the market maker. 
 
 Market makers do not provide this liquidity service for free. They usually make their sell price a bit higher than their buy price. They make a profit from the price difference, i.e. the so-called bid / ask spread. 
 
