@@ -6,7 +6,7 @@ For example, if I am making the market for the BTC/USDT pair, and the current pr
 
 In some cases, the market maker's inventory cannot be maintained timely. E.g. if a user sells a Bitcoin from the market maker, but no user is willing to buy from the market maker, then the market maker will be holding an extra Bitcoin. To hedge this risk, the market maker can sell the Bitcoin on another platform, e.g. binance.com. To make this process even more efficient, the market maker can put some Bitcoin on Binance.com beforehand, and thus if the selling of Bitcoin on Binance is necessary, he does not need to move the Bitcoin from Coinut.com to Binance.com on the spot. 
 
-The following is a simple market making bot. Hope you enjoy it. 
+The following is a simple market making bot based on our [API](https://github.com/coinut/api/wiki/Coinut-REST-and-Websocket-APIs). Hope you enjoy it. 
 
 ```python
 import hmac
