@@ -4,7 +4,7 @@ Market makers do not provide this liquidity service for free. They usually make 
 
 For example, if I am making the market for the BTC/USDT pair, and the current price is about 7500 USD per BTC, I can put a buy order at 7499 and a sell order at 7501. If a user buys a BTC from me, I get 7501 USD and my BTC balance is reduced by 1. Then if another user sells a BTC to me, I get 1 BTC and my USD balance reduces by 7499. In the end, my BTC amount does not change, and I get two dollars profit (7501 - 7499), i.e. the bid/ask spread.
 
-In some cases, the market maker's inventory cannot be maintained timely. E.g. if a user sells a Bitcoin from the market maker, but no user is willing to buy from the market maker, then the market maker will be holding an extra Bitcoin. To hedge this risk, the market maker can sell the Bitcoin on another platform, e.g. binance.com.
+In some cases, the market maker's inventory cannot be maintained timely. E.g. if a user sells a Bitcoin from the market maker, but no user is willing to buy from the market maker, then the market maker will be holding an extra Bitcoin. To hedge this risk, the market maker can sell the Bitcoin on another platform, e.g. binance.com. To make this process even more efficient, the market maker can put some Bitcoin on Binance.com beforehand, and thus if the selling of Bitcoin on Binance is necessary, he does not need to move the Bitcoin from Coinut.com to Binance.com on the spot. 
 
 The following is a simple market making bot. Hope you enjoy it. 
 
