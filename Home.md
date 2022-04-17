@@ -1,3 +1,5 @@
+We provide a set of easy to use REST APIs and Websocket APIs for you to trade cryptos. You can [set up an account](https://coinut.com/onboarding/signup) with us within 5 minutes using your email and phone number and then try our API with the FREE Litecoin immediately deposited into your newly created account. 
+
 # REST API
 ## Connection
 Endpoint: https://api.coinut.com
