@@ -106,10 +106,10 @@ def market_making():
     mid_price = 0.0
     while True:
         
-        # We use the last price from BTC-e as our estimation of the
+        # We use the last price from binance.com as our estimation of the
         # fair market price. You can use other exchanges or come up
         # with your own one. It's good as long as you make
-        # profit. :-D
+        # profit. 
         
         estimated_fair_price = get_binance_ltcbtc()
         if estimated_fair_price == 0.0:
