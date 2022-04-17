@@ -1,5 +1,3 @@
-**Coinut REST and Websocket APIs**
-
 # REST API
 ## Connection
 Endpoint: https://api.coinut.com
