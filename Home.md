@@ -1,4 +1,4 @@
-Coinut REST and Websocket APIs
+**Coinut REST and Websocket APIs**
 
 # REST API
 ## Connection
