@@ -1,10 +1,10 @@
 Market makers put buy/sell limit orders in the exchange at the same time to facilitate continuous trading. Because of them, when a user wants to buy Bitcoins, he can buy immediately from the market maker. Similarly, if he wants to sell, he can sell to the market maker. 
 
-Market makers do not provide this liquidity service for free. They usually make their sell price a bit higher than their buy price. They make a profit from the price difference, i.e. the so-called bid / ask spread. 
+Market makers do not provide this liquidity service for free. They usually make their sell price higher than their buy price. They make a profit from the price difference, i.e. the so-called bid / ask spread. 
 
-For example, if I am making the market for the BTC/USDT pair, and the current price is about 7500 USD per BTC, I can put a buy order at 7499 and a sell order at 7501. If a user buys a BTC from me, I get 7501 USD and my BTC balance reduces by 1. Then if another user sells a BTC to me, I get 1 BTC and my USD balance reduces by 7499. In the end, my BTC amount does not change, and I get two dollars profit (7501 - 7499), i.e. the bid/ask spread.
+For example, if I am making the market for the BTC/USDT pair, and the current price is about 7500 USD per BTC, I can put a buy order at 7499 and a sell order at 7501. If a user buys a BTC from me, I get 7501 USD and my BTC balance is reduced by 1. Then if another user sells a BTC to me, I get 1 BTC and my USD balance reduces by 7499. In the end, my BTC amount does not change, and I get two dollars profit (7501 - 7499), i.e. the bid/ask spread.
 
-In some cases, the market maker's inventory cannot be maintained timely. E.g. if a user sells a Bitcoin from the market maker, but no user is willing to buy from the market maker, then the market maker will be holding extra Bitcoins. To hedge this risk, the market maker can sell the Bitcoin on another platform, e.g. binance.com.
+In some cases, the market maker's inventory cannot be maintained timely. E.g. if a user sells a Bitcoin from the market maker, but no user is willing to buy from the market maker, then the market maker will be holding an extra Bitcoin. To hedge this risk, the market maker can sell the Bitcoin on another platform, e.g. binance.com.
 
 The following is a simple market making bot. Hope you enjoy it. 
 
