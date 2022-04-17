@@ -746,4 +746,6 @@ If successful, the result is similar to following
 `order_filled` messages can be used as incremental updates of history trades.
 
 # API code library
-API code library is here: https://github.com/coinut/api/
+Check our [API code library](https://github.com/coinut/api/).
+
+[Join this telegram to discuss our API.](https://t.me/+fqOMDlJg5EtkOGY5)
