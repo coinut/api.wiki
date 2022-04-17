@@ -92,13 +92,8 @@ class CoinutAPI():
         return self.request("user_balance")
 
 
-def get_btce_ltcbtc():
-    try:
-        # BTC-e.com is now wex.nz
-        res = requests.get("https://wex.nz/api/3/ticker/ltc_btc", timeout=5)
-        return res.json()["ltc_btc"]["last"]
-    except:
-        return 0.0
+def get_binance_ltcbtc():
+    # use binance's API to get the LTC/BTC price on binance.com
 
 def market_making():
     api = CoinutAPI("username", "REST API Key on https://coinut.com/account/settings page")
@@ -116,13 +111,13 @@ def market_making():
         # with your own one. It's good as long as you make
         # profit. :-D
         
-        estimated_fair_price = get_btce_ltcbtc()
+        estimated_fair_price = get_binance_ltcbtc()
         if estimated_fair_price == 0.0:
             continue
         else:
             logger.info("estimated fair price %f", estimated_fair_price)
     
-        # if the price on btc-e did not change much, we don't move either;
+        # if the price on binance.com did not change much, we don't move either;
         # otherwise, we cancel existing orders and place new orders
         if abs(mid_price - estimated_fair_price) < 0.00001:
             continue
@@ -152,7 +147,7 @@ def market_making():
         # submit the generated orders in batch mode.
         api.submit_new_orders(ords)
     
-        time.sleep(0.5)
+        time.sleep(0.1)
         bal = api.balance()
         logger.info("Balance: LTC=%s, BTC=%s" % (bal['LTC'], bal['BTC']))
 
