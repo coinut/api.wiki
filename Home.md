@@ -25,6 +25,8 @@ The payloads for APIs that require authentication are JSON dictionaries. For you
 
 Our REST APIs and Websocket APIs are mostly the same. The documentation for Websocket APIs below also applies to REST APIs. Due to the HTTP connection constraints, REST APIs do not support incremental updates. Therefore, all `subscribe` fields in the Websocket APIs have no effect on REST APIs. If you need incremental updates, use Websocket instead. 
 
+Our code library for REST API can be found [here](https://github.com/coinut/api).
+
 # Websocket API
 * [Connection](#connection)
     * [Establish a connection](#establish-a-connection)
